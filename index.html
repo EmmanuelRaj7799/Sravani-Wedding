@@ -1,0 +1,3090 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Sravani &amp; Rahul — Telugu Wedding Invitation</title>
+  <meta name="description" content="An interactive 3D scroll-driven South Indian (Telugu) wedding invitation for Chi. La. Sou. Sravani &amp; Chi. Rahul with instant English / Telugu language switching." />
+  <meta property="og:title" content="Sravani &amp; Rahul — Telugu Wedding Invitation" />
+  <meta property="og:description" content="Join us to celebrate the auspicious wedding of Chi. La. Sou. Sravani &amp; Chi. Rahul on Friday, 11 December 2026." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#2B0307" />
+
+  <!-- Google Fonts: Luxury Serif & Crisp Telugu Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Noto+Serif+Telugu:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+
+  <!-- GSAP & ScrollTrigger via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <!-- YouTube IFrame Player API for Background Music -->
+  <script src="https://www.youtube.com/iframe_api" async></script>
+
+  <style>
+    :root {
+      --bg-maroon: #2B0307;
+      --bg-ruby: #180104;
+      --gold-24k: #FFD700;
+      --gold-champagne: #E5B84B;
+      --magenta-silk: #9B114D;
+      --saffron: #FF7B00;
+      --emerald-glow: #0D6E5B;
+      --ivory-silk: #FFFDF7;
+      --ivory-muted: rgba(255, 253, 247, 0.84);
+      --glass-surface: rgba(43, 3, 7, 0.76);
+      --glass-surface-strong: rgba(28, 2, 5, 0.88);
+      --font-display: 'Cinzel Decorative', 'Playfair Display', Georgia, serif;
+      --font-heading: 'Playfair Display', Georgia, serif;
+      --font-body: 'Cormorant Garamond', Georgia, serif;
+      --font-telugu: 'Noto Serif Telugu', serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-ruby);
+      color: var(--ivory-silk);
+      font-size: 16px;
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: clip;
+      touch-action: pan-y;
+      background: radial-gradient(ellipse at 50% 15%, var(--bg-maroon) 0%, var(--bg-ruby) 70%, #0d0002 100%);
+      color: var(--ivory-silk);
+      font-family: var(--font-body);
+      line-height: 1.65;
+    }
+
+    body.preloader-active {
+      overflow: hidden;
+      height: 100vh;
+      height: 100dvh;
+    }
+
+    /* Telugu Script Typography Harmonization */
+    [data-lang="te"] .t-display,
+    [data-lang="te"] .t-heading,
+    [data-lang="te"] .t-body,
+    [data-lang="te"] .t-kicker,
+    [data-lang="te"] .t-btn,
+    [data-lang="te"] .t-label {
+      font-family: var(--font-telugu);
+      letter-spacing: 0.01em;
+    }
+
+    [data-lang="te"] .t-display {
+      line-height: 1.45;
+      font-weight: 700;
+    }
+
+    [data-lang="te"] .t-heading {
+      line-height: 1.5;
+      font-weight: 700;
+    }
+
+    [data-lang="te"] .t-body {
+      line-height: 1.75;
+    }
+
+    /* Smooth Language Transition Fade */
+    .i18n-fade {
+      transition: opacity 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .i18n-fading .i18n-fade {
+      opacity: 0;
+    }
+
+    /* Fixed Full-Screen 3D WebGL Canvas & Fallback Backdrop */
+    #webgl-backdrop {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(155, 17, 77, 0.22) 0%, transparent 55%),
+        radial-gradient(circle at 20% 80%, rgba(13, 110, 91, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, var(--bg-maroon) 0%, var(--bg-ruby) 80%);
+    }
+
+    #webgl-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Subtle Ambient Vignette (No heavy blur over WebGL) */
+    .vignette-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 50%, transparent 48%, rgba(16, 1, 3, 0.62) 100%);
+    }
+
+    /* Top Scroll Progress Hairline */
+    .scroll-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      z-index: 45;
+      background: rgba(229, 184, 75, 0.12);
+      pointer-events: none;
+    }
+
+    .scroll-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--saffron), var(--gold-24k), var(--gold-champagne));
+      box-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+      transform-origin: left center;
+    }
+
+    /* Floating Top-Right Language Switcher + Sound Control */
+    .top-controls {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      right: max(14px, env(safe-area-inset-right));
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-pill-toggle {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 4px;
+      border-radius: 9999px;
+      background: rgba(24, 1, 4, 0.9);
+      border: 1px solid rgba(255, 215, 0, 0.42);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55), 0 0 18px rgba(255, 215, 0, 0.16);
+      cursor: pointer;
+      color: var(--ivory-silk);
+      font-family: var(--font-telugu), var(--font-heading), serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+      user-select: none;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      min-height: 44px;
+    }
+
+    @media (hover: hover) {
+      .lang-pill-toggle:hover {
+        border-color: rgba(255, 215, 0, 0.85);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.65), 0 0 22px rgba(255, 215, 0, 0.3);
+      }
+    }
+
+    .lang-pill-toggle:active,
+    .sound-btn:active,
+    .btn-gold:active,
+    .btn-outline:active,
+    .preloader-btn:active {
+      transform: scale(0.97);
+    }
+
+    .lang-pill-toggle:focus-visible,
+    .sound-btn:focus-visible,
+    .btn-gold:focus-visible,
+    .btn-outline:focus-visible,
+    .preloader-btn:focus-visible {
+      outline: 2px solid var(--gold-24k);
+      outline-offset: 3px;
+    }
+
+    .lang-opt {
+      position: relative;
+      z-index: 2;
+      padding: 7px 13px;
+      border-radius: 9999px;
+      transition: color 200ms ease, text-shadow 200ms ease;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+
+    .lang-opt.active {
+      color: #2B0307;
+      background: linear-gradient(135deg, #FFD700 0%, #E5B84B 100%);
+      box-shadow: 0 0 14px rgba(255, 215, 0, 0.55);
+    }
+
+    .lang-opt:not(.active) {
+      color: var(--ivory-muted);
+    }
+
+    .lang-sep {
+      color: rgba(229, 184, 75, 0.45);
+      font-size: 0.75rem;
+      padding: 0 2px;
+      user-select: none;
+    }
+
+    .sound-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      background: rgba(24, 1, 4, 0.9);
+      border: 1px solid rgba(255, 215, 0, 0.38);
+      color: var(--gold-24k);
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+    }
+
+    @media (hover: hover) {
+      .sound-btn:hover {
+        border-color: var(--gold-24k);
+        background: rgba(43, 3, 7, 0.96);
+        transform: translateY(-1px);
+      }
+    }
+
+    .sound-btn[aria-pressed="false"] {
+      color: rgba(255, 253, 247, 0.55);
+      border-color: rgba(229, 184, 75, 0.25);
+    }
+
+    /* Preloader Mandala Entrance Screen */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(155, 17, 77, 0.28) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, #360409 0%, #2B0307 42%, #140103 100%);
+      transition: opacity 750ms cubic-bezier(0.16, 1, 0.3, 1), visibility 750ms ease, transform 850ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #preloader.dismissed {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+
+    .preloader-mandala-wrap {
+      position: relative;
+      width: clamp(190px, 38vw, 270px);
+      height: clamp(190px, 38vw, 270px);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mandala-svg-outer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      animation: spinSlow 36s linear infinite;
+      filter: drop-shadow(0 0 18px rgba(255, 215, 0, 0.32));
+    }
+
+    .mandala-svg-inner {
+      position: absolute;
+      width: 68%;
+      height: 68%;
+      animation: spinReverse 24s linear infinite;
+    }
+
+    .mandala-center-emblem {
+      position: relative;
+      z-index: 2;
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 3vw, 1.85rem);
+      font-weight: 700;
+      color: var(--gold-24k);
+      text-shadow: 0 0 20px rgba(255, 215, 0, 0.55);
+      letter-spacing: 0.06em;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    .preloader-invocation {
+      font-family: var(--font-telugu);
+      font-size: clamp(0.95rem, 2.2vw, 1.15rem);
+      color: var(--gold-champagne);
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .preloader-sub {
+      font-family: var(--font-heading);
+      font-size: clamp(0.85rem, 1.8vw, 1rem);
+      color: var(--ivory-muted);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .preloader-names {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 5vw, 3rem);
+      font-weight: 700;
+      background: linear-gradient(135deg, #FFFDF7 0%, #FFD700 45%, #E5B84B 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 28px;
+      text-wrap: balance;
+    }
+
+    .preloader-btn {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 15px 38px;
+      min-height: 54px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 215, 0, 0.78);
+      background: linear-gradient(135deg, rgba(155, 17, 77, 0.75) 0%, rgba(43, 3, 7, 0.92) 100%);
+      color: var(--gold-24k);
+      font-family: var(--font-heading);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow: 0 0 32px rgba(255, 215, 0, 0.28), inset 0 0 18px rgba(255, 215, 0, 0.14);
+      transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms ease, border-color 200ms ease;
+    }
+
+    @media (hover: hover) {
+      .preloader-btn:hover {
+        transform: translateY(-2px) scale(1.02);
+        border-color: var(--gold-24k);
+        box-shadow: 0 0 42px rgba(255, 215, 0, 0.45), inset 0 0 24px rgba(255, 215, 0, 0.24);
+      }
+    }
+
+    .preloader-btn-te {
+      font-family: var(--font-telugu);
+      font-size: 0.92rem;
+      color: var(--ivory-silk);
+      letter-spacing: 0.02em;
+    }
+
+    /* Main Scroll Content Container */
+    main {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+    }
+
+    .story-section {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100dvh;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: clamp(68px, 9vh, 110px) clamp(16px, 4vw, 40px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Royal Frosted Glassmorphic Card with Animated 1px Gold Shimmer Border */
+    @property --shimmer-angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    @keyframes borderShimmerRotate {
+      to { --shimmer-angle: 360deg; }
+    }
+
+    .royal-card {
+      position: relative;
+      background:
+        radial-gradient(ellipse at top center, rgba(155, 17, 77, 0.16) 0%, transparent 65%),
+        var(--glass-surface);
+      border-radius: 18px;
+      padding: clamp(24px, 3.8vw, 42px);
+      color: var(--ivory-silk);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      isolation: isolate;
+    }
+
+    .royal-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      padding: 1px;
+      background: conic-gradient(
+        from var(--shimmer-angle),
+        rgba(229, 184, 75, 0.22) 0deg,
+        rgba(255, 215, 0, 0.92) 55deg,
+        rgba(255, 123, 0, 0.65) 110deg,
+        rgba(229, 184, 75, 0.18) 180deg,
+        rgba(255, 215, 0, 0.85) 250deg,
+        rgba(13, 110, 91, 0.45) 305deg,
+        rgba(229, 184, 75, 0.22) 360deg
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      animation: borderShimmerRotate 9s linear infinite;
+    }
+
+    /* Corner Temple Filigree Ornaments */
+    .corner-ornament {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      pointer-events: none;
+      opacity: 0.72;
+    }
+    .corner-tl { top: 10px; left: 10px; border-top: 1.5px solid var(--gold-24k); border-left: 1.5px solid var(--gold-24k); border-top-left-radius: 6px; }
+    .corner-tr { top: 10px; right: 10px; border-top: 1.5px solid var(--gold-24k); border-right: 1.5px solid var(--gold-24k); border-top-right-radius: 6px; }
+    .corner-bl { bottom: 10px; left: 10px; border-bottom: 1.5px solid var(--gold-24k); border-left: 1.5px solid var(--gold-24k); border-bottom-left-radius: 6px; }
+    .corner-br { bottom: 10px; right: 10px; border-bottom: 1.5px solid var(--gold-24k); border-right: 1.5px solid var(--gold-24k); border-bottom-right-radius: 6px; }
+
+    /* Hero Section */
+    .hero-section {
+      min-height: 100vh;
+      min-height: 100dvh;
+      justify-content: space-between;
+      text-align: center;
+      padding-top: max(76px, calc(env(safe-area-inset-top) + 64px));
+      padding-bottom: max(32px, calc(env(safe-area-inset-bottom) + 24px));
+    }
+
+    .hero-top {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .sacred-invocation {
+      font-family: var(--font-heading);
+      font-size: clamp(0.88rem, 1.8vw, 1.12rem);
+      color: var(--gold-24k);
+      letter-spacing: 0.14em;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+      margin-bottom: 8px;
+    }
+
+    .invitation-subtitle {
+      font-family: var(--font-heading);
+      font-size: clamp(1rem, 2.1vw, 1.35rem);
+      color: var(--ivory-silk);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.9);
+    }
+
+    [data-lang="te"] .invitation-subtitle {
+      text-transform: none;
+      letter-spacing: 0.02em;
+    }
+
+    .gold-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 18px auto;
+      width: min(320px, 76vw);
+    }
+
+    .gold-divider-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.85), transparent);
+    }
+
+    .gold-divider-diamond {
+      width: 8px;
+      height: 8px;
+      transform: rotate(45deg);
+      background: var(--gold-24k);
+      box-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+    }
+
+    .hero-couple-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 6.8vw, 4.75rem);
+      font-weight: 700;
+      line-height: 1.16;
+      background: linear-gradient(135deg, #FFFDF7 8%, #FFD700 48%, #E5B84B 85%, #FFFDF7 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 6px 26px rgba(0, 0, 0, 0.88));
+      text-wrap: balance;
+      margin: 10px 0 10px;
+    }
+
+    .hero-date-line {
+      font-family: var(--font-body);
+      font-size: clamp(1.05rem, 2.2vw, 1.32rem);
+      color: var(--ivory-muted);
+      letter-spacing: 0.06em;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+    }
+
+    .hero-bottom {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+    }
+
+    /* Countdown Timer */
+    .countdown-panel {
+      width: 100%;
+      padding: 18px 22px;
+      border-radius: 16px;
+      background: rgba(24, 1, 4, 0.76);
+      border: 1px solid rgba(229, 184, 75, 0.36);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.52);
+    }
+
+    .countdown-kicker {
+      font-size: 0.88rem;
+      color: var(--gold-champagne);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    [data-lang="te"] .countdown-kicker {
+      text-transform: none;
+      letter-spacing: 0.02em;
+      font-size: 0.96rem;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(8px, 2vw, 18px);
+    }
+
+    .countdown-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 4px;
+      border-right: 1px solid rgba(229, 184, 75, 0.18);
+    }
+
+    .countdown-unit:last-child {
+      border-right: none;
+    }
+
+    .countdown-num {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 4vw, 2.5rem);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--gold-24k);
+      line-height: 1.1;
+      text-shadow: 0 0 18px rgba(255, 215, 0, 0.35);
+    }
+
+    .countdown-label {
+      margin-top: 4px;
+      font-size: clamp(0.76rem, 1.5vw, 0.92rem);
+      color: var(--ivory-muted);
+      letter-spacing: 0.06em;
+    }
+
+    .scroll-cue {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: var(--gold-champagne);
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 180ms ease, transform 180ms ease;
+    }
+
+    .scroll-cue:hover {
+      color: var(--gold-24k);
+      transform: translateY(2px);
+    }
+
+    .scroll-chevron {
+      animation: floatChevron 2.2s ease-in-out infinite;
+    }
+
+    @keyframes floatChevron {
+      0%, 100% { transform: translateY(0); opacity: 0.65; }
+      50% { transform: translateY(6px); opacity: 1; }
+    }
+
+    /* Section 2: Sacred Union (Couple Cards flanking central 3D Rings & Deepams) */
+    .couple-section {
+      justify-content: space-between;
+      min-height: 110vh;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin-bottom: clamp(24px, 4vh, 44px);
+    }
+
+    .section-kicker {
+      font-family: var(--font-heading);
+      font-size: clamp(0.84rem, 1.5vw, 0.98rem);
+      color: var(--gold-champagne);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    [data-lang="te"] .section-kicker {
+      text-transform: none;
+      letter-spacing: 0.02em;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.8vw, 2.75rem);
+      font-weight: 700;
+      color: var(--gold-24k);
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.85);
+      text-wrap: balance;
+    }
+
+    .couple-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr minmax(140px, 240px) 1fr;
+      gap: clamp(18px, 3vw, 32px);
+      align-items: center;
+    }
+
+    .couple-center-window {
+      height: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      pointer-events: none;
+    }
+
+    .couple-ampersand {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      color: rgba(255, 215, 0, 0.85);
+      text-shadow: 0 0 24px rgba(255, 215, 0, 0.45);
+    }
+
+    .couple-card {
+      text-align: center;
+    }
+
+    .role-tag {
+      font-size: 0.86rem;
+      color: var(--gold-champagne);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    [data-lang="te"] .role-tag {
+      text-transform: none;
+      letter-spacing: 0.02em;
+      font-size: 0.98rem;
+    }
+
+    .person-name {
+      font-family: var(--font-display);
+      font-size: clamp(1.32rem, 2.5vw, 1.85rem);
+      font-weight: 700;
+      color: var(--ivory-silk);
+      line-height: 1.3;
+      margin-bottom: 14px;
+      text-wrap: balance;
+    }
+
+    .person-lineage {
+      font-size: clamp(1.02rem, 1.6vw, 1.18rem);
+      color: var(--ivory-muted);
+      line-height: 1.7;
+    }
+
+    /* Sections 3 & 4: Event Cards */
+    .events-section {
+      min-height: 115vh;
+      justify-content: center;
+      gap: clamp(28px, 5vh, 48px);
+    }
+
+    .events-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(22px, 3.2vw, 38px);
+      align-items: stretch;
+    }
+
+    .event-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .event-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 2.8vw, 2.05rem);
+      font-weight: 700;
+      color: var(--gold-24k);
+      margin-bottom: 14px;
+      text-wrap: balance;
+    }
+
+    .event-meta-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin: 14px 0 26px;
+    }
+
+    .event-meta-item {
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(229, 184, 75, 0.16);
+    }
+
+    .event-meta-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .meta-caption {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--gold-champagne);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    [data-lang="te"] .meta-caption {
+      text-transform: none;
+      letter-spacing: 0.02em;
+      font-size: 0.88rem;
+    }
+
+    .meta-value {
+      font-size: clamp(1.05rem, 1.75vw, 1.24rem);
+      color: var(--ivory-silk);
+      font-weight: 500;
+      line-height: 1.55;
+    }
+
+    .event-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: auto;
+      padding-top: 8px;
+    }
+
+    .btn-gold,
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      min-height: 46px;
+      border-radius: 10px;
+      font-family: var(--font-heading);
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms ease, background-color 180ms ease, border-color 180ms ease;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #FFD700 0%, #E5B84B 100%);
+      color: #2B0307;
+      border: 1px solid #FFD700;
+      box-shadow: 0 6px 20px rgba(255, 215, 0, 0.25);
+    }
+
+    .btn-outline {
+      background: rgba(24, 1, 4, 0.62);
+      color: var(--gold-24k);
+      border: 1px solid rgba(255, 215, 0, 0.48);
+    }
+
+    @media (hover: hover) {
+      .btn-gold:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 26px rgba(255, 215, 0, 0.42);
+      }
+
+      .btn-outline:hover {
+        transform: translateY(-2px);
+        border-color: var(--gold-24k);
+        background: rgba(155, 17, 77, 0.35);
+      }
+    }
+
+    /* Section 5: Grand Finale (Hosts & Blessings) */
+    .finale-section {
+      min-height: 100vh;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .finale-card {
+      width: 100%;
+      max-width: 780px;
+      text-align: center;
+    }
+
+    .blessings-block {
+      margin: 18px 0;
+      padding: 18px 12px;
+      border-top: 1px solid rgba(229, 184, 75, 0.22);
+      border-bottom: 1px solid rgba(229, 184, 75, 0.22);
+    }
+
+    .blessings-text {
+      font-size: clamp(1.1rem, 2vw, 1.38rem);
+      color: var(--gold-champagne);
+      font-style: italic;
+      line-height: 1.65;
+    }
+
+    [data-lang="te"] .blessings-text {
+      font-style: normal;
+    }
+
+    .hosts-name {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2.6vw, 1.85rem);
+      color: var(--ivory-silk);
+      margin-top: 8px;
+      line-height: 1.45;
+      text-wrap: balance;
+    }
+
+    .compliments-text {
+      margin-top: 16px;
+      font-size: clamp(1rem, 1.8vw, 1.18rem);
+      color: var(--ivory-muted);
+    }
+
+    .finale-footer-actions {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* Site Footer Credit */
+    .site-footer {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 24px 20px max(34px, env(safe-area-inset-bottom));
+      text-align: center;
+      border-top: 1px solid rgba(229, 184, 75, 0.22);
+    }
+
+    .footer-credit {
+      font-family: var(--font-heading);
+      font-size: clamp(0.88rem, 1.6vw, 1rem);
+      color: var(--ivory-muted);
+      letter-spacing: 0.14em;
+    }
+
+    .footer-credit strong {
+      color: var(--gold-24k);
+      font-weight: 600;
+    }
+
+    /* Hidden YouTube Background Audio Container */
+    #yt-bg-music-wrap {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 2px;
+      height: 2px;
+      opacity: 0.001;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 920px) {
+      .couple-section,
+      .events-section {
+        min-height: auto;
+        padding-top: 64px;
+        padding-bottom: 64px;
+      }
+
+      .couple-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .couple-center-window {
+        height: 76px;
+        justify-content: center;
+      }
+
+      .events-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .top-controls {
+        top: max(10px, env(safe-area-inset-top));
+        right: max(10px, env(safe-area-inset-right));
+        gap: 8px;
+      }
+
+      .lang-pill-toggle {
+        font-size: 0.78rem;
+        padding: 3px;
+      }
+
+      .lang-opt {
+        padding: 6px 10px;
+      }
+
+      .royal-card {
+        padding: 24px 18px;
+        border-radius: 16px;
+      }
+
+      .royal-card::before {
+        border-radius: 16px;
+      }
+
+      .corner-ornament {
+        width: 18px;
+        height: 18px;
+      }
+
+      .hero-couple-title {
+        font-size: clamp(2.05rem, 9.5vw, 2.8rem);
+      }
+
+      [data-lang="te"] .hero-couple-title {
+        font-size: clamp(1.85rem, 8.2vw, 2.5rem);
+      }
+
+      .countdown-panel {
+        padding: 14px 8px;
+        border-radius: 14px;
+      }
+
+      .countdown-grid {
+        gap: 4px;
+      }
+
+      .countdown-num {
+        font-size: clamp(1.35rem, 6.2vw, 1.95rem);
+      }
+
+      .countdown-label {
+        font-size: 0.72rem;
+        letter-spacing: 0.02em;
+      }
+
+      .event-actions,
+      .finale-footer-actions {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .btn-gold,
+      .btn-outline {
+        width: 100%;
+        font-size: 0.9rem;
+        padding: 12px 16px;
+      }
+
+      .preloader-mandala-wrap {
+        width: clamp(145px, 40vw, 195px);
+        height: clamp(145px, 40vw, 195px);
+        margin-bottom: 16px;
+      }
+
+      .preloader-names {
+        margin-bottom: 20px;
+      }
+    }
+
+    @media (max-height: 680px) and (max-width: 920px) {
+      .preloader-mandala-wrap {
+        width: 132px;
+        height: 132px;
+        margin-bottom: 12px;
+      }
+
+      .preloader-sub {
+        margin-bottom: 10px;
+      }
+
+      .preloader-names {
+        margin-bottom: 16px;
+      }
+
+      .hero-section {
+        padding-top: 68px;
+        padding-bottom: 24px;
+        gap: 16px;
+      }
+
+      .gold-divider {
+        margin: 10px auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mandala-svg-outer,
+      .mandala-svg-inner,
+      .scroll-chevron,
+      .royal-card::before {
+        animation: none !important;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+<body class="preloader-active" data-lang="en">
+  <!-- Top Hairline Scroll Progress -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Fixed Full-Screen 3D WebGL Canvas -->
+  <div id="webgl-backdrop" aria-hidden="true">
+    <canvas id="webgl-canvas"></canvas>
+  </div>
+  <div class="vignette-overlay" aria-hidden="true"></div>
+
+  <!-- Floating Top-Right Controls: Telugu | English Switcher + Sound Toggle -->
+  <div class="top-controls">
+    <button
+      id="sound-toggle"
+      class="sound-btn"
+      type="button"
+      aria-label="Toggle sacred background music"
+      aria-pressed="false"
+      title="Toggle Background Music"
+    >
+      <svg id="sound-icon-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+      <svg id="sound-icon-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="22" y1="9" x2="16" y2="15"></line>
+        <line x1="16" y1="9" x2="22" y2="15"></line>
+      </svg>
+    </button>
+
+    <button
+      id="lang-toggle"
+      class="lang-pill-toggle"
+      type="button"
+      aria-label="Switch language between Telugu and English"
+    >
+      <span class="lang-opt" data-opt="te">తెలుగు</span>
+      <span class="lang-sep" aria-hidden="true">|</span>
+      <span class="lang-opt active" data-opt="en">English</span>
+    </button>
+  </div>
+
+  <!-- Royal Preloader Mandala Entrance Screen -->
+  <div id="preloader" role="dialog" aria-modal="true" aria-labelledby="preloader-title">
+    <div class="preloader-mandala-wrap" aria-hidden="true">
+      <svg class="mandala-svg-outer" viewBox="0 0 200 200" fill="none">
+        <circle cx="100" cy="100" r="92" stroke="#E5B84B" stroke-width="1" stroke-dasharray="4 4" opacity="0.7" />
+        <circle cx="100" cy="100" r="82" stroke="#FFD700" stroke-width="1.5" opacity="0.9" />
+        <g stroke="#FFD700" stroke-width="1.1" opacity="0.85">
+          <path d="M100 8 C110 28, 110 28, 100 44 C90 28, 90 28, 100 8 Z" />
+          <path d="M100 8 C110 28, 110 28, 100 44 C90 28, 90 28, 100 8 Z" transform="rotate(30 100 100)" />
+          <path d="M100 8 C110 28, 110 28, 100 44 C90 28, 90 28, 100 8 Z" transform="rotate(60 100 100)" />
+          <path d="M100 8 C110 28, 110 28, 100 44 C90 28, 90 28, 100 8 Z" transform="rotate(90 100 100)" />
+          <path d="M100 8 C110 28, 110 28, 100 44 C90 28, 90 28, 100 8 Z" transform="rotate(120 100 100)" />
+          <path d="M100 8 C110 28, 110 28, 100 44 C90 28, 90 28, 100 8 Z" transform="rotate(150 100 100)" />
+          <path d="M100 8 C110 28, 110 28, 100 44 C90 28, 90 28, 100 8 Z" transform="rotate(180 100 100)" />
+          <path d="M100 8 C110 28, 110 28, 100 44 C90 28, 90 28, 100 8 Z" transform="rotate(210 100 100)" />
+          <path d="M100 8 C110 28, 110 28, 100 44 C90 28, 90 28, 100 8 Z" transform="rotate(240 100 100)" />
+          <path d="M100 8 C110 28, 110 28, 100 44 C90 28, 90 28, 100 8 Z" transform="rotate(270 100 100)" />
+          <path d="M100 8 C110 28, 110 28, 100 44 C90 28, 90 28, 100 8 Z" transform="rotate(300 100 100)" />
+          <path d="M100 8 C110 28, 110 28, 100 44 C90 28, 90 28, 100 8 Z" transform="rotate(330 100 100)" />
+        </g>
+        <circle cx="100" cy="100" r="56" stroke="#E5B84B" stroke-width="1" opacity="0.65" />
+      </svg>
+      <svg class="mandala-svg-inner" viewBox="0 0 140 140" fill="none">
+        <polygon points="70,12 120,98 20,98" stroke="#FFD700" stroke-width="1.2" opacity="0.7" />
+        <polygon points="70,128 120,42 20,42" stroke="#FF7B00" stroke-width="1.2" opacity="0.6" />
+        <circle cx="70" cy="70" r="36" stroke="#E5B84B" stroke-width="1" opacity="0.8" />
+      </svg>
+      <span class="mandala-center-emblem">S &amp; R</span>
+    </div>
+
+    <p class="preloader-invocation">శ్రీరస్తు • శుభమస్తు • అవిఘ్నమస్తు</p>
+    <p class="preloader-sub">Srirastu • Shubhamastu • Avighnamastu</p>
+    <h1 id="preloader-title" class="preloader-names">Sravani &amp; Rahul</h1>
+
+    <button id="open-invitation-btn" class="preloader-btn" type="button">
+      <span>Open Invitation</span>
+      <span class="preloader-btn-te">ఆహ్వానం తెరవండి</span>
+    </button>
+  </div>
+
+  <!-- Scrollable Semantic Content Over 3D WebGL Scenes -->
+  <main id="invitation-content">
+    <!-- SCENE 1: HERO ENTRANCE (Temple Toranam & Mandala Halo) -->
+    <section id="sec-hero" class="story-section hero-section" aria-label="Wedding Invitation Hero">
+      <div class="hero-top">
+        <p class="sacred-invocation t-kicker i18n-fade" data-i18n="invocation">Srirastu • Shubhamastu • Avighnamastu</p>
+        <p class="invitation-subtitle t-heading i18n-fade" data-i18n="invitationTitle">Wedding Invitation</p>
+
+        <div class="gold-divider" aria-hidden="true">
+          <span class="gold-divider-line"></span>
+          <span class="gold-divider-diamond"></span>
+          <span class="gold-divider-line"></span>
+        </div>
+
+        <h1 class="hero-couple-title t-display i18n-fade" data-i18n="heroCoupleNames">Sravani &amp; Rahul</h1>
+        <p class="hero-date-line t-body i18n-fade" data-i18n="heroDateVenue">Friday, 11 December 2026 • 11:05 AM • Beerannagutta, Nizamabad</p>
+      </div>
+
+      <div class="hero-bottom">
+        <div class="countdown-panel" aria-live="off">
+          <p class="countdown-kicker t-label i18n-fade" data-i18n="countdownHeading">Counting Down to the Auspicious Muhurtham</p>
+          <div class="countdown-grid">
+            <div class="countdown-unit">
+              <span id="cd-days" class="countdown-num">00</span>
+              <span class="countdown-label t-label i18n-fade" data-i18n="cdDays">Days</span>
+            </div>
+            <div class="countdown-unit">
+              <span id="cd-hours" class="countdown-num">00</span>
+              <span class="countdown-label t-label i18n-fade" data-i18n="cdHours">Hours</span>
+            </div>
+            <div class="countdown-unit">
+              <span id="cd-mins" class="countdown-num">00</span>
+              <span class="countdown-label t-label i18n-fade" data-i18n="cdMins">Minutes</span>
+            </div>
+            <div class="countdown-unit">
+              <span id="cd-secs" class="countdown-num">00</span>
+              <span class="countdown-label t-label i18n-fade" data-i18n="cdSecs">Seconds</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="#sec-couple" class="scroll-cue t-body i18n-fade" id="scroll-down-cue">
+          <span data-i18n="scrollCue">Scroll to Enter the Mandapam</span>
+          <svg class="scroll-chevron" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- SCENE 2: SACRED UNION (Twin Brass Deepams & Interlocking 3D Gold Rings) -->
+    <section id="sec-couple" class="story-section couple-section" aria-label="Bride and Groom Details">
+      <div class="section-header">
+        <p class="section-kicker t-label i18n-fade" data-i18n="unionKicker">Two Souls, One Sacred Bond</p>
+        <h2 class="section-title t-display i18n-fade" data-i18n="unionTitle">The Bride &amp; The Groom</h2>
+      </div>
+
+      <div class="couple-grid">
+        <article class="royal-card couple-card" id="card-bride">
+          <span class="corner-ornament corner-tl" aria-hidden="true"></span>
+          <span class="corner-ornament corner-tr" aria-hidden="true"></span>
+          <span class="corner-ornament corner-bl" aria-hidden="true"></span>
+          <span class="corner-ornament corner-br" aria-hidden="true"></span>
+
+          <p class="role-tag t-label i18n-fade" data-i18n="brideRole">The Bride</p>
+          <h3 class="person-name t-heading i18n-fade" data-i18n="brideName">Chi. La. Sou. Sravani (Mithuna)</h3>
+          <div class="gold-divider" aria-hidden="true" style="width: 140px; margin: 12px auto;">
+            <span class="gold-divider-line"></span>
+            <span class="gold-divider-diamond"></span>
+            <span class="gold-divider-line"></span>
+          </div>
+          <p class="person-lineage t-body i18n-fade" data-i18n="brideDesc">
+            Youngest daughter of Smt. Dabbeti Karuna &amp; Sri Dabbeti Srinivas
+          </p>
+        </article>
+
+        <div class="couple-center-window" aria-hidden="true">
+          <span class="couple-ampersand">&amp;</span>
+        </div>
+
+        <article class="royal-card couple-card" id="card-groom">
+          <span class="corner-ornament corner-tl" aria-hidden="true"></span>
+          <span class="corner-ornament corner-tr" aria-hidden="true"></span>
+          <span class="corner-ornament corner-bl" aria-hidden="true"></span>
+          <span class="corner-ornament corner-br" aria-hidden="true"></span>
+
+          <p class="role-tag t-label i18n-fade" data-i18n="groomRole">The Groom</p>
+          <h3 class="person-name t-heading i18n-fade" data-i18n="groomName">Chi. Rahul</h3>
+          <div class="gold-divider" aria-hidden="true" style="width: 140px; margin: 12px auto;">
+            <span class="gold-divider-line"></span>
+            <span class="gold-divider-diamond"></span>
+            <span class="gold-divider-line"></span>
+          </div>
+          <p class="person-lineage t-body i18n-fade" data-i18n="groomDesc">
+            Only son of Smt. Dasaram Dhanalakshmi &amp; Late Sri Dasaram Devaraju (Residents of Beerannagutta, Nizamabad Dist.)
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SCENE 3: EVENT CELEBRATIONS (Floating Lotus Petals & Golden Light Beams) -->
+    <section id="sec-events" class="story-section events-section" aria-label="Wedding Muhurtham and Reception Events">
+      <div class="section-header" style="margin-bottom: 10px;">
+        <p class="section-kicker t-label i18n-fade" data-i18n="eventsKicker">Auspicious Celebrations</p>
+        <h2 class="section-title t-display i18n-fade" data-i18n="eventsTitle">Wedding Ceremonies</h2>
+      </div>
+
+      <div class="events-grid">
+        <!-- Event 1: Wedding Muhurtham -->
+        <article class="royal-card event-card" id="card-muhurtham">
+          <span class="corner-ornament corner-tl" aria-hidden="true"></span>
+          <span class="corner-ornament corner-tr" aria-hidden="true"></span>
+          <span class="corner-ornament corner-bl" aria-hidden="true"></span>
+          <span class="corner-ornament corner-br" aria-hidden="true"></span>
+
+          <div>
+            <h3 class="event-title t-display i18n-fade" data-i18n="muhurthamTitle">Wedding Muhurtham</h3>
+            <div class="gold-divider" aria-hidden="true" style="width: 160px; margin: 10px auto;">
+              <span class="gold-divider-line"></span>
+              <span class="gold-divider-diamond"></span>
+              <span class="gold-divider-line"></span>
+            </div>
+
+            <div class="event-meta-list">
+              <div class="event-meta-item">
+                <span class="meta-caption t-label i18n-fade" data-i18n="labelDate">Date</span>
+                <p class="meta-value t-body i18n-fade" data-i18n="muhurthamDate">Friday, 11-12-2026</p>
+              </div>
+              <div class="event-meta-item">
+                <span class="meta-caption t-label i18n-fade" data-i18n="labelTime">Auspicious Time</span>
+                <p class="meta-value t-body i18n-fade" data-i18n="muhurthamTime">11:05 AM (Purvashadha Nakshatra, Shubha Lagna Pushkaramsha)</p>
+              </div>
+              <div class="event-meta-item">
+                <span class="meta-caption t-label i18n-fade" data-i18n="labelVenue">Venue</span>
+                <p class="meta-value t-body i18n-fade" data-i18n="muhurthamVenue">Church Sandu, Beerannagutta, Nizamabad District</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="event-actions">
+            <a
+              class="btn-gold t-btn i18n-fade"
+              href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding+Muhurtham+%E2%80%94+Sravani+%26+Rahul&dates=20261211T053500Z/20261211T083500Z&details=Wedding+Muhurtham+of+Chi.+La.+Sou.+Sravani+%26+Chi.+Rahul+(Purvashadha+Nakshatra%2C+Shubha+Lagna+Pushkaramsha).+Invited+by+Smt.+Dabbeti+Karuna+%26+Sri+Dabbeti+Srinivas.&location=Church+Sandu%2C+Beerannagutta%2C+Nizamabad+District%2C+Telangana"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span data-i18n="btnAddCalendar">Add to Calendar</span>
+            </a>
+
+            <a
+              class="btn-outline t-btn i18n-fade"
+              href="https://www.google.com/maps/search/?api=1&query=Beerannagutta,+Nizamabad,+Telangana"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span data-i18n="btnViewMaps">View on Google Maps</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Event 2: Wedding Reception & Dinner -->
+        <article class="royal-card event-card" id="card-reception">
+          <span class="corner-ornament corner-tl" aria-hidden="true"></span>
+          <span class="corner-ornament corner-tr" aria-hidden="true"></span>
+          <span class="corner-ornament corner-bl" aria-hidden="true"></span>
+          <span class="corner-ornament corner-br" aria-hidden="true"></span>
+
+          <div>
+            <h3 class="event-title t-display i18n-fade" data-i18n="receptionTitle">Wedding Reception &amp; Dinner</h3>
+            <div class="gold-divider" aria-hidden="true" style="width: 160px; margin: 10px auto;">
+              <span class="gold-divider-line"></span>
+              <span class="gold-divider-diamond"></span>
+              <span class="gold-divider-line"></span>
+            </div>
+
+            <div class="event-meta-list">
+              <div class="event-meta-item">
+                <span class="meta-caption t-label i18n-fade" data-i18n="labelDate2">Date</span>
+                <p class="meta-value t-body i18n-fade" data-i18n="receptionDate">Saturday, 12-12-2026</p>
+              </div>
+              <div class="event-meta-item">
+                <span class="meta-caption t-label i18n-fade" data-i18n="labelTime2">Time</span>
+                <p class="meta-value t-body i18n-fade" data-i18n="receptionTime">7:00 PM onwards</p>
+              </div>
+              <div class="event-meta-item">
+                <span class="meta-caption t-label i18n-fade" data-i18n="labelVenue2">Venue</span>
+                <p class="meta-value t-body i18n-fade" data-i18n="receptionVenue">At Our Residence, Village: Kamalapuram, Mandal: Navipet, Nizamabad District</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="event-actions">
+            <a
+              class="btn-gold t-btn i18n-fade"
+              href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding+Reception+%26+Dinner+%E2%80%94+Sravani+%26+Rahul&dates=20261212T133000Z/20261212T170000Z&details=Wedding+Reception+%26+Dinner+for+Chi.+La.+Sou.+Sravani+%26+Chi.+Rahul.+Invited+by+Smt.+Dabbeti+Karuna+%26+Sri+Dabbeti+Srinivas.&location=Kamalapuram%2C+Navipet%2C+Nizamabad+District%2C+Telangana"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span data-i18n="btnAddCalendar2">Add to Calendar</span>
+            </a>
+
+            <a
+              class="btn-outline t-btn i18n-fade"
+              href="https://www.google.com/maps/search/?api=1&query=Kamalapuram,+Navipet,+Nizamabad,+Telangana"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span data-i18n="btnViewMaps2">View on Google Maps</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SCENE 4: GRAND FINALE (Gold Confetti & Soft Fireworks) -->
+    <section id="sec-finale" class="story-section finale-section" aria-label="Hosts and Elders Blessings">
+      <article class="royal-card finale-card" id="card-finale">
+        <span class="corner-ornament corner-tl" aria-hidden="true"></span>
+        <span class="corner-ornament corner-tr" aria-hidden="true"></span>
+        <span class="corner-ornament corner-bl" aria-hidden="true"></span>
+        <span class="corner-ornament corner-br" aria-hidden="true"></span>
+
+        <p class="section-kicker t-label i18n-fade" data-i18n="finaleKicker">Your Presence is Our Greatest Blessing</p>
+        <h2 class="section-title t-display i18n-fade" data-i18n="finaleTitle">Cordially Invited By</h2>
+
+        <p class="hosts-name t-heading i18n-fade" data-i18n="invitedBy">Smt. Dabbeti Karuna &amp; Sri Dabbeti Srinivas</p>
+
+        <div class="blessings-block">
+          <p class="blessings-text t-body i18n-fade" data-i18n="eldersBlessings">
+            With Blessings from Dabbeti Ellamma &amp; Late Mallayya Garu
+          </p>
+        </div>
+
+        <p class="compliments-text t-body i18n-fade" data-i18n="compliments">
+          With Best Compliments from Relatives &amp; Friends
+        </p>
+
+        <div class="finale-footer-actions">
+          <a
+            class="btn-gold t-btn i18n-fade"
+            href="https://www.google.com/maps/search/?api=1&query=Beerannagutta,+Nizamabad,+Telangana"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span data-i18n="btnMuhurthamMap">Muhurtham Directions</span>
+          </a>
+          <a
+            class="btn-outline t-btn i18n-fade"
+            href="https://www.google.com/maps/search/?api=1&query=Kamalapuram,+Navipet,+Nizamabad,+Telangana"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span data-i18n="btnReceptionMap">Reception Directions</span>
+          </a>
+          <button type="button" id="back-to-top-btn" class="btn-outline t-btn i18n-fade">
+            <span data-i18n="btnReturnTop">Return to Entrance</span>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <footer class="site-footer" aria-label="Site Credits">
+      <p class="footer-credit">Created By <strong>A&amp;I Nexus</strong></p>
+    </footer>
+  </main>
+
+  <div id="yt-bg-music-wrap" aria-hidden="true">
+    <div id="yt-bg-player"></div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'https://esm.sh/three@0.170.0';
+    import { RoomEnvironment } from 'https://esm.sh/three@0.170.0/examples/jsm/environments/RoomEnvironment.js';
+
+    // =========================================================================
+    // 1. BILINGUAL CONTENT DICTIONARY (English & Telugu)
+    // =========================================================================
+    const I18N = {
+      en: {
+        invocation: 'Srirastu • Shubhamastu • Avighnamastu',
+        invitationTitle: 'Wedding Invitation',
+        heroCoupleNames: 'Sravani & Rahul',
+        heroDateVenue: 'Friday, 11-12-2026 • 11:05 AM • Beerannagutta, Nizamabad',
+        countdownHeading: 'Counting Down to the Shubha Muhurtham',
+        cdDays: 'Days',
+        cdHours: 'Hours',
+        cdMins: 'Minutes',
+        cdSecs: 'Seconds',
+        scrollCue: 'Scroll to Enter the Mandapam',
+        unionKicker: 'Sacred Union',
+        unionTitle: 'The Bride & The Groom',
+        brideRole: 'The Bride',
+        brideName: 'Chi. La. Sou. Sravani (Mithuna)',
+        brideDesc: 'Youngest daughter of Smt. Dabbeti Karuna & Sri Dabbeti Srinivas',
+        groomRole: 'The Groom',
+        groomName: 'Chi. Rahul',
+        groomDesc: 'Only son of Smt. Dasaram Dhanalakshmi & Late Sri Dasaram Devaraju (Residents of Beerannagutta, Nizamabad Dist.)',
+        eventsKicker: 'Auspicious Celebrations',
+        eventsTitle: 'Wedding Ceremonies',
+        muhurthamTitle: 'Wedding Muhurtham',
+        labelDate: 'Date',
+        labelTime: 'Time',
+        labelVenue: 'Venue',
+        muhurthamDate: 'Friday, 11-12-2026',
+        muhurthamTime: '11:05 AM (Purvashadha Nakshatra, Shubha Lagna Pushkaramsha)',
+        muhurthamVenue: 'Church Sandu, Beerannagutta, Nizamabad District',
+        receptionTitle: 'Wedding Reception & Dinner',
+        labelDate2: 'Date',
+        labelTime2: 'Time',
+        labelVenue2: 'Venue',
+        receptionDate: 'Saturday, 12-12-2026',
+        receptionTime: '7:00 PM onwards',
+        receptionVenue: 'At Our Residence, Village: Kamalapuram, Mandal: Navipet, Nizamabad District',
+        btnAddCalendar: 'Add to Calendar',
+        btnViewMaps: 'View on Google Maps',
+        btnAddCalendar2: 'Add to Calendar',
+        btnViewMaps2: 'View on Google Maps',
+        finaleKicker: 'With Joy & Warm Regards',
+        finaleTitle: 'Cordially Invited By',
+        invitedBy: 'Smt. Dabbeti Karuna & Sri Dabbeti Srinivas',
+        eldersBlessings: 'With Blessings from Dabbeti Ellamma & Late Mallayya Garu',
+        compliments: 'With Best Compliments from Relatives & Friends',
+        btnMuhurthamMap: 'Muhurtham Map',
+        btnReceptionMap: 'Reception Map',
+        btnReturnTop: 'Return to Entrance'
+      },
+      te: {
+        invocation: 'శ్రీరస్తు • శుభమస్తు • అవిఘ్నమస్తు',
+        invitationTitle: 'వివాహ మహోత్సవ ఆహ్వాన శుభ పత్రిక',
+        heroCoupleNames: 'శ్రావణి & రాహుల్',
+        heroDateVenue: 'తేది 11-12-2026 శుక్రవారం • ఉదయం గం. 11:05 ని॥లకు • వీరన్నగుట్ట, నిజామాబాద్',
+        countdownHeading: 'శుభ ముహూర్తానికి మిగిలిన సమయం',
+        cdDays: 'రోజులు',
+        cdHours: 'గంటలు',
+        cdMins: 'నిమిషాలు',
+        cdSecs: 'సెకన్లు',
+        scrollCue: 'కళ్యాణ మండపంలోకి ప్రవేశించండి',
+        unionKicker: 'శుభ పరిణయం',
+        unionTitle: 'వధూవరులు',
+        brideRole: 'వధువు',
+        brideName: 'చి॥ ల॥ సౌ॥ శ్రావణి (మిథున)',
+        brideDesc: 'శ్రీమతి దబ్బేటు కరుణ & శ్రీ దబ్బేటు శ్రీనివాస్ గార్ల కనిష్ఠ పుత్రిక',
+        groomRole: 'వరుడు',
+        groomName: 'చి॥ రాహుల్',
+        groomDesc: 'శ్రీమతి దాసరం ధనలక్ష్మి - కీ॥శే॥ దాసరం దేవరాజు గార్ల ఏకైక పుత్రుడు (నిజామాబాద్ జిల్లా, వీరన్నగుట్ట వాస్తవ్యులు)',
+        eventsKicker: 'శుభకార్య వివరాలు',
+        eventsTitle: 'వివాహ వేడుకలు',
+        muhurthamTitle: 'వివాహ ముహూర్తం',
+        labelDate: 'తేదీ',
+        labelTime: 'శుభ ముహూర్త సమయం',
+        labelVenue: 'కళ్యాణ వేదిక',
+        muhurthamDate: 'తేది 11-12-2026 శుక్రవారం',
+        muhurthamTime: 'ఉదయం గం. 11:05 ని॥లకు (పూర్వాషాఢ నక్షత్రయుక్త శుభ లగ్న పుష్కరాంశ సుముహూర్తమున)',
+        muhurthamVenue: 'కళ్యాణ వేదిక: చర్చి సందు, వీరన్నగుట్ట, నిజామాబాద్ జిల్లా',
+        receptionTitle: 'విందు',
+        labelDate2: 'తేదీ',
+        labelTime2: 'సమయం',
+        labelVenue2: 'వేదిక',
+        receptionDate: 'తేది 12-12-2026 శనివారం',
+        receptionTime: 'రాత్రి 7:00 గం॥లకు',
+        receptionVenue: 'మా స్వగృహము నందు, గ్రా॥ కమలాపురం, మం॥ నవీపేట్, నిజామాబాద్ జిల్లా',
+        btnAddCalendar: 'క్యాలెండర్‌కు జోడించండి',
+        btnViewMaps: 'గూగుల్ మ్యాప్స్‌లో చూడండి',
+        btnAddCalendar2: 'క్యాలెండర్‌కు జోడించండి',
+        btnViewMaps2: 'గూగుల్ మ్యాప్స్‌లో చూడండి',
+        finaleKicker: 'మీ ఆశీస్సులే మాకు శ్రీరామరక్ష',
+        finaleTitle: 'ఆహ్వానించువారు',
+        invitedBy: 'ఆహ్వానించువారు: శ్రీమతి దబ్బేటు కరుణ & శ్రీ దబ్బేటు శ్రీనివాస్',
+        eldersBlessings: 'దబ్బేటు ఎల్లమ్మ - కీ॥శే॥ మల్లయ్య గార్ల ఆశీస్సులతో...',
+        compliments: 'బంధుమిత్రుల అభినందనలతో',
+        btnMuhurthamMap: 'ముహూర్తం మ్యాప్',
+        btnReceptionMap: 'విందు వేదిక మ్యాప్',
+        btnReturnTop: 'ప్రారంభానికి వెళ్ళండి'
+      }
+    };
+
+    let currentLang = 'en';
+    const langToggleBtn = document.getElementById('lang-toggle');
+    const langOpts = langToggleBtn.querySelectorAll('.lang-opt');
+    const i18nElements = document.querySelectorAll('[data-i18n]');
+
+    function applyLanguage(nextLang) {
+      if (nextLang === currentLang) return;
+      currentLang = nextLang;
+
+      document.body.classList.add('i18n-fading');
+      langOpts.forEach((opt) => {
+        opt.classList.toggle('active', opt.dataset.opt === nextLang);
+      });
+
+      window.setTimeout(() => {
+        const dict = I18N[nextLang];
+        document.body.setAttribute('data-lang', nextLang);
+        document.documentElement.setAttribute('lang', nextLang === 'te' ? 'te' : 'en');
+        i18nElements.forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) {
+            el.textContent = dict[key];
+          }
+        });
+        document.body.classList.remove('i18n-fading');
+      }, 170);
+    }
+
+    langToggleBtn.addEventListener('click', (e) => {
+      const clickedOpt = e.target.closest('.lang-opt');
+      if (clickedOpt && clickedOpt.dataset.opt) {
+        applyLanguage(clickedOpt.dataset.opt);
+      } else {
+        applyLanguage(currentLang === 'en' ? 'te' : 'en');
+      }
+      playSoftChime(880);
+    });
+
+    // =========================================================================
+    // 2. LIVE COUNTDOWN TIMER TO DEC 11, 2026, 11:05 AM IST (+05:30)
+    // =========================================================================
+    const TARGET_TIMESTAMP = new Date('2026-12-11T11:05:00+05:30').getTime();
+    const elDays = document.getElementById('cd-days');
+    const elHours = document.getElementById('cd-hours');
+    const elMins = document.getElementById('cd-mins');
+    const elSecs = document.getElementById('cd-secs');
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = Math.max(0, TARGET_TIMESTAMP - now);
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      elDays.textContent = String(days).padStart(2, '0');
+      elHours.textContent = String(hours).padStart(2, '0');
+      elMins.textContent = String(mins).padStart(2, '0');
+      elSecs.textContent = String(secs).padStart(2, '0');
+    }
+    updateCountdown();
+    window.setInterval(updateCountdown, 1000);
+
+    // =========================================================================
+    // 3. BACKGROUND MUSIC: YOUTUBE (g0BDeU1EFAo) + WEB AUDIO FALLBACK
+    // =========================================================================
+    const YT_VIDEO_ID = 'g0BDeU1EFAo';
+    let ytPlayer = null;
+    let ytReady = false;
+    let ytPlaying = false;
+    let ytFailed = false;
+    let userWantsAudio = false;
+
+    let audioCtx = null;
+    let masterGain = null;
+    let isAudioPlaying = false;
+    let isFallbackActive = false;
+    let chimeIntervalId = null;
+
+    const soundToggleBtn = document.getElementById('sound-toggle');
+    const soundIconOn = document.getElementById('sound-icon-on');
+    const soundIconOff = document.getElementById('sound-icon-off');
+
+    function initAudioEngine() {
+      if (audioCtx) return;
+      const AudioContextCtor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextCtor) return;
+
+      audioCtx = new AudioContextCtor();
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = 0.0;
+      masterGain.connect(audioCtx.destination);
+
+      // Warm lowpass filter for meditative tanpura drone
+      const droneFilter = audioCtx.createBiquadFilter();
+      droneFilter.type = 'lowpass';
+      droneFilter.frequency.value = 460;
+      droneFilter.Q.value = 1.4;
+      droneFilter.connect(masterGain);
+
+      // Tanpura Tuning: Pa (G2 98Hz), Sa (C3 130.81Hz), Sa (C3 131.4Hz), Low Sa (C2 65.41Hz)
+      const droneFreqs = [98.0, 130.81, 131.35, 65.41];
+      droneFreqs.forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        osc.type = idx % 2 === 0 ? 'sawtooth' : 'triangle';
+        osc.frequency.value = freq;
+
+        const voiceGain = audioCtx.createGain();
+        voiceGain.gain.value = idx === 3 ? 0.14 : 0.07;
+
+        // Subtle LFO breathing modulation (Jivari shimmer)
+        const lfo = audioCtx.createOscillator();
+        const lfoGain = audioCtx.createGain();
+        lfo.frequency.value = 0.18 + idx * 0.07;
+        lfoGain.gain.value = 0.025;
+        lfo.connect(lfoGain);
+        lfoGain.connect(voiceGain.gain);
+
+        osc.connect(voiceGain);
+        voiceGain.connect(droneFilter);
+        osc.start();
+        lfo.start();
+      });
+    }
+
+    function playSoftChime(baseFreq = 659.25) {
+      if (!isFallbackActive || !audioCtx || audioCtx.state !== 'running') return;
+      const now = audioCtx.currentTime;
+      const partials = [1.0, 2.0, 2.756, 4.07];
+      partials.forEach((ratio, idx) => {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(baseFreq * ratio, now);
+
+        const peak = 0.055 / (idx + 1);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.exponentialRampToValueAtTime(peak, now + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 2.8 - idx * 0.45);
+
+        osc.connect(g);
+        g.connect(masterGain);
+        osc.start(now);
+        osc.stop(now + 3.0);
+      });
+    }
+
+    function startFallbackDrone() {
+      if (ytPlaying) return;
+      initAudioEngine();
+      if (!audioCtx) return;
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      isFallbackActive = true;
+      masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+      masterGain.gain.linearRampToValueAtTime(0.68, audioCtx.currentTime + 1.0);
+
+      const pentatonicNotes = [523.25, 587.33, 659.25, 783.99, 1046.5];
+      window.setTimeout(() => playSoftChime(659.25), 200);
+      if (!chimeIntervalId) {
+        chimeIntervalId = window.setInterval(() => {
+          if (isFallbackActive) {
+            const note = pentatonicNotes[Math.floor(Math.random() * pentatonicNotes.length)];
+            playSoftChime(note);
+          }
+        }, 5800);
+      }
+    }
+
+    function stopFallbackDrone() {
+      isFallbackActive = false;
+      if (audioCtx && masterGain) {
+        masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+        masterGain.gain.linearRampToValueAtTime(0.0, audioCtx.currentTime + 0.45);
+      }
+    }
+
+    function createYouTubePlayer() {
+      if (ytPlayer || !window.YT || !window.YT.Player) return;
+      ytPlayer = new window.YT.Player('yt-bg-player', {
+        height: '2',
+        width: '2',
+        videoId: YT_VIDEO_ID,
+        playerVars: {
+          autoplay: 0,
+          controls: 0,
+          disablekb: 1,
+          fs: 0,
+          iv_load_policy: 3,
+          loop: 1,
+          modestbranding: 1,
+          playsinline: 1,
+          playlist: YT_VIDEO_ID,
+          rel: 0
+        },
+        events: {
+          onReady: (e) => {
+            ytReady = true;
+            try {
+              e.target.setVolume(65);
+              if (userWantsAudio) {
+                e.target.unMute();
+                e.target.playVideo();
+              }
+            } catch {
+              ytFailed = true;
+            }
+          },
+          onStateChange: (e) => {
+            if (!window.YT) return;
+            if (e.data === window.YT.PlayerState.PLAYING) {
+              ytPlaying = true;
+              stopFallbackDrone();
+            } else if (e.data === window.YT.PlayerState.ENDED) {
+              ytPlaying = false;
+              if (userWantsAudio) {
+                e.target.playVideo();
+              }
+            } else if (e.data === window.YT.PlayerState.PAUSED) {
+              ytPlaying = false;
+            }
+          },
+          onError: () => {
+            ytFailed = true;
+            ytPlaying = false;
+            if (userWantsAudio) {
+              startFallbackDrone();
+            }
+          }
+        }
+      });
+    }
+
+    window.onYouTubeIframeAPIReady = () => {
+      createYouTubePlayer();
+    };
+    if (window.YT && window.YT.Player) {
+      createYouTubePlayer();
+    }
+
+    function updateSoundButtonUI() {
+      soundToggleBtn.setAttribute('aria-pressed', String(isAudioPlaying));
+      soundIconOn.style.display = isAudioPlaying ? 'block' : 'none';
+      soundIconOff.style.display = isAudioPlaying ? 'none' : 'block';
+    }
+
+    function setAudioActive(active) {
+      userWantsAudio = active;
+      isAudioPlaying = active;
+
+      if (active) {
+        if (ytReady && ytPlayer && !ytFailed) {
+          try {
+            ytPlayer.unMute();
+            ytPlayer.setVolume(65);
+            ytPlayer.playVideo();
+          } catch {
+            ytFailed = true;
+            startFallbackDrone();
+          }
+          // If YouTube hasn't started playing within 1.4s (e.g. embed restricted), start fallback
+          window.setTimeout(() => {
+            if (userWantsAudio && !ytPlaying) {
+              startFallbackDrone();
+            }
+          }, 1400);
+        } else {
+          startFallbackDrone();
+        }
+      } else {
+        stopFallbackDrone();
+        if (ytReady && ytPlayer) {
+          try {
+            ytPlayer.pauseVideo();
+          } catch {}
+        }
+        ytPlaying = false;
+      }
+
+      updateSoundButtonUI();
+    }
+
+    soundToggleBtn.addEventListener('click', () => {
+      setAudioActive(!isAudioPlaying);
+    });
+
+    // =========================================================================
+    // 4. PRELOADER DISMISSAL & SCROLL ACTIONS
+    // =========================================================================
+    const preloader = document.getElementById('preloader');
+    const openInvitationBtn = document.getElementById('open-invitation-btn');
+
+    function dismissPreloader(startSound = true) {
+      preloader.classList.add('dismissed');
+      document.body.classList.remove('preloader-active');
+      if (startSound) {
+        setAudioActive(true);
+      }
+      if (window.ScrollTrigger) {
+        window.ScrollTrigger.refresh();
+      }
+    }
+
+    openInvitationBtn.addEventListener('click', () => dismissPreloader(true));
+
+    document.getElementById('back-to-top-btn').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      playSoftChime(783.99);
+    });
+
+    // =========================================================================
+    // 5. THREE.JS 3D SCENE, PROCEDURAL TEXTURES, GLSL SHADERS & GSAP CHOREOGRAPHY
+    // =========================================================================
+    const canvas = document.getElementById('webgl-canvas');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Software WebGL Guard (detect renderer string, never UA)
+    const isSoftwareGl = (() => {
+      try {
+        const probe = document.createElement('canvas').getContext('webgl2');
+        if (!probe) return true;
+        const ext = probe.getExtension('WEBGL_debug_renderer_info');
+        const param = ext ? ext.UNMASKED_RENDERER_WEBGL : probe.RENDERER;
+        const gpu = String(probe.getParameter(param));
+        probe.getExtension('WEBGL_lose_context')?.loseContext();
+        return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
+      } catch {
+        return true;
+      }
+    })();
+
+    let renderer = null;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: !isSoftwareGl,
+        alpha: true,
+        powerPreference: 'high-performance'
+      });
+    } catch {
+      renderer = null;
+    }
+
+    if (renderer) {
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+      renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.shadowMap.enabled = !isSoftwareGl;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x180104);
+      scene.fog = new THREE.FogExp2(0x180104, 0.022);
+
+      const camera = new THREE.PerspectiveCamera(54, window.innerWidth / window.innerHeight, 0.1, 140);
+      camera.position.set(0, 0.7, 11.5);
+
+      // Studio PBR Reflections (RoomEnvironment)
+      const pmremGenerator = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
+      pmremGenerator.dispose();
+
+      // Balanced Three-Point + Temple Warm/Emerald-Cool Lighting Rig
+      const hemiLight = new THREE.HemisphereLight(0xffe1a8, 0x0d6e5b, 0.85);
+      scene.add(hemiLight);
+
+      const keyLight = new THREE.DirectionalLight(0xffdf8e, 2.2);
+      keyLight.position.set(6, 10, 8);
+      if (!isSoftwareGl) {
+        keyLight.castShadow = true;
+        keyLight.shadow.mapSize.set(1024, 1024);
+        keyLight.shadow.camera.near = 1;
+        keyLight.shadow.camera.far = 45;
+        keyLight.shadow.camera.left = -12;
+        keyLight.shadow.camera.right = 12;
+        keyLight.shadow.camera.top = 12;
+        keyLight.shadow.camera.bottom = -12;
+        keyLight.shadow.bias = -0.0005;
+        keyLight.shadow.normalBias = 0.02;
+      }
+      scene.add(keyLight);
+
+      const rimLight = new THREE.DirectionalLight(0x9b114d, 1.45);
+      rimLight.position.set(-7, 5, -14);
+      scene.add(rimLight);
+
+      const maxAniso = renderer.capabilities.getMaxAnisotropy();
+
+      // -----------------------------------------------------------------------
+      // Procedural Canvas Textures (Zero External 404s)
+      // -----------------------------------------------------------------------
+      function createMandalaTexture() {
+        const size = 1024;
+        const c = document.createElement('canvas');
+        c.width = size;
+        c.height = size;
+        const ctx = c.getContext('2d');
+        const cx = size / 2;
+        const cy = size / 2;
+
+        ctx.clearRect(0, 0, size, size);
+
+        const grad = ctx.createRadialGradient(cx, cy, 40, cx, cy, 490);
+        grad.addColorStop(0, 'rgba(255, 215, 0, 0.95)');
+        grad.addColorStop(0.45, 'rgba(229, 184, 75, 0.75)');
+        grad.addColorStop(0.8, 'rgba(255, 123, 0, 0.45)');
+        grad.addColorStop(1, 'rgba(255, 215, 0, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 490, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Concentric temple rings & lotus petals
+        ctx.strokeStyle = '#FFFDF7';
+        [450, 420, 350, 260, 175, 95].forEach((r, idx) => {
+          ctx.lineWidth = idx % 2 === 0 ? 4 : 2;
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.stroke();
+        });
+
+        // 24 Lotus Petals outer ring
+        for (let i = 0; i < 24; i++) {
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate((i * Math.PI * 2) / 24);
+          ctx.beginPath();
+          ctx.moveTo(0, -350);
+          ctx.quadraticCurveTo(26, -395, 0, -445);
+          ctx.quadraticCurveTo(-26, -395, 0, -350);
+          ctx.strokeStyle = '#FFD700';
+          ctx.lineWidth = 3;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // 16 Inner Petals + Sacred Star
+        for (let i = 0; i < 16; i++) {
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate((i * Math.PI * 2) / 16);
+          ctx.beginPath();
+          ctx.moveTo(0, -175);
+          ctx.quadraticCurveTo(22, -220, 0, -258);
+          ctx.quadraticCurveTo(-22, -220, 0, -175);
+          ctx.strokeStyle = '#FFFDF7';
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Beaded pearl dot ring
+        for (let i = 0; i < 48; i++) {
+          const ang = (i * Math.PI * 2) / 48;
+          const x = cx + Math.cos(ang) * 385;
+          const y = cy + Math.sin(ang) * 385;
+          ctx.fillStyle = '#FFFDF7';
+          ctx.beginPath();
+          ctx.arc(x, y, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = maxAniso;
+        return tex;
+      }
+
+      function createGoldFiligreeTexture() {
+        const c = document.createElement('canvas');
+        c.width = 512;
+        c.height = 512;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#c89b2b';
+        ctx.fillRect(0, 0, 512, 512);
+
+        ctx.strokeStyle = '#ffd700';
+        ctx.lineWidth = 4;
+        for (let y = 0; y < 512; y += 64) {
+          ctx.beginPath();
+          ctx.moveTo(0, y + 32);
+          for (let x = 0; x <= 512; x += 32) {
+            ctx.lineTo(x, y + 32 + Math.sin((x / 512) * Math.PI * 8) * 14);
+          }
+          ctx.stroke();
+          ctx.fillStyle = '#fff3b0';
+          for (let x = 16; x < 512; x += 64) {
+            ctx.beginPath();
+            ctx.arc(x, y + 12, 5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(2, 4);
+        tex.anisotropy = maxAniso;
+        return tex;
+      }
+
+      const mandalaTexture = createMandalaTexture();
+      const goldFiligreeTex = createGoldFiligreeTexture();
+
+      // Shared Luxury PBR Materials
+      const templeGoldMat = new THREE.MeshPhysicalMaterial({
+        color: 0xffd24c,
+        map: goldFiligreeTex,
+        metalness: 0.92,
+        roughness: 0.2,
+        clearcoat: 0.45,
+        clearcoatRoughness: 0.18,
+        anisotropy: 0.75
+      });
+
+      const antiqueBrassMat = new THREE.MeshStandardMaterial({
+        color: 0xd4a035,
+        metalness: 0.88,
+        roughness: 0.28
+      });
+
+      const darkBronzeMat = new THREE.MeshStandardMaterial({
+        color: 0x5c3610,
+        metalness: 0.72,
+        roughness: 0.48
+      });
+
+      const pureRingGoldMat = new THREE.MeshPhysicalMaterial({
+        color: 0xffd700,
+        metalness: 0.96,
+        roughness: 0.12,
+        clearcoat: 0.8,
+        clearcoatRoughness: 0.1,
+        anisotropy: 0.85
+      });
+
+      // -----------------------------------------------------------------------
+      // SCENE 1: GRAND TEMPLE TORANAM ARCHWAY, GARLANDS & MANDALA HALO (z = 0)
+      // -----------------------------------------------------------------------
+      const toranamGroup = new THREE.Group();
+      toranamGroup.position.set(0, -2.5, 0);
+      scene.add(toranamGroup);
+
+      // Helper to build fluted carved temple pillar (multi-part)
+      function buildTemplePillar(xPos) {
+        const pillar = new THREE.Group();
+        pillar.position.set(xPos, 0, 0);
+
+        // Stepped plinth base (bottom-center grounded at y=0)
+        const plinth1 = new THREE.Mesh(new THREE.BoxGeometry(1.45, 0.35, 1.45), darkBronzeMat);
+        plinth1.position.y = 0.175;
+        pillar.add(plinth1);
+
+        const plinth2 = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.3, 1.15), antiqueBrassMat);
+        plinth2.position.y = 0.5;
+        pillar.add(plinth2);
+
+        // Lathe lotus base
+        const baseProfile = [
+          new THREE.Vector2(0.0, 0.0),
+          new THREE.Vector2(0.54, 0.0),
+          new THREE.Vector2(0.58, 0.18),
+          new THREE.Vector2(0.42, 0.36),
+          new THREE.Vector2(0.35, 0.48)
+        ];
+        const lotusBase = new THREE.Mesh(new THREE.LatheGeometry(baseProfile, 24), templeGoldMat);
+        lotusBase.position.y = 0.65;
+        pillar.add(lotusBase);
+
+        // Fluted main column shaft
+        const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.36, 3.8, 20), templeGoldMat);
+        shaft.position.y = 3.0;
+        pillar.add(shaft);
+
+        // Decorative collar rings along shaft
+        [1.7, 3.0, 4.3].forEach((ry) => {
+          const collar = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.055, 12, 24), antiqueBrassMat);
+          collar.rotation.x = Math.PI / 2;
+          collar.position.y = ry;
+          pillar.add(collar);
+        });
+
+        // Sculpted capital bracket
+        const capital = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.32, 0.95), antiqueBrassMat);
+        capital.position.y = 5.05;
+        pillar.add(capital);
+
+        return pillar;
+      }
+
+      toranamGroup.add(buildTemplePillar(-3.75));
+      toranamGroup.add(buildTemplePillar(3.75));
+
+      // Curved Temple Toranam Arch Lintel (ExtrudeGeometry with bevels)
+      const archShape = new THREE.Shape();
+      archShape.absarc(0, 5.1, 4.35, 0, Math.PI, false);
+      const archHole = new THREE.Path();
+      archHole.absarc(0, 5.1, 3.45, Math.PI, 0, true);
+      archShape.holes.push(archHole);
+
+      const archGeo = new THREE.ExtrudeGeometry(archShape, {
+        depth: 0.55,
+        bevelEnabled: true,
+        bevelThickness: 0.08,
+        bevelSize: 0.08,
+        bevelSegments: 3,
+        curveSegments: 36
+      });
+      archGeo.translate(0, 0, -0.275);
+      const archMesh = new THREE.Mesh(archGeo, templeGoldMat);
+      toranamGroup.add(archMesh);
+
+      // Ornate Arch Rim Torus & Top Kalasham Finial
+      const archRim = new THREE.Mesh(new THREE.TorusGeometry(3.9, 0.09, 14, 48, Math.PI), pureRingGoldMat);
+      archRim.position.set(0, 5.1, 0.3);
+      toranamGroup.add(archRim);
+
+      function buildKalasham(scale = 1) {
+        const kg = new THREE.Group();
+        const pts = [
+          new THREE.Vector2(0.01, 0.0),
+          new THREE.Vector2(0.34, 0.04),
+          new THREE.Vector2(0.42, 0.25),
+          new THREE.Vector2(0.22, 0.52),
+          new THREE.Vector2(0.32, 0.65),
+          new THREE.Vector2(0.14, 0.85),
+          new THREE.Vector2(0.02, 1.35)
+        ];
+        const kMesh = new THREE.Mesh(new THREE.LatheGeometry(pts, 24), pureRingGoldMat);
+        kg.add(kMesh);
+        kg.scale.setScalar(scale);
+        return kg;
+      }
+
+      const mainKalash = buildKalasham(1.05);
+      mainKalash.position.set(0, 9.45, 0);
+      toranamGroup.add(mainKalash);
+
+      const leftKalash = buildKalasham(0.6);
+      leftKalash.position.set(-3.75, 5.2, 0);
+      toranamGroup.add(leftKalash);
+
+      const rightKalash = buildKalasham(0.6);
+      rightKalash.position.set(3.75, 5.2, 0);
+      toranamGroup.add(rightKalash);
+
+      // Hanging Temple Bells
+      const hangingBells = [];
+      function createTempleBell(x, y) {
+        const bellPivot = new THREE.Group();
+        bellPivot.position.set(x, y, 0);
+
+        const chain = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.75, 8), antiqueBrassMat);
+        chain.position.y = -0.375;
+        bellPivot.add(chain);
+
+        const bellPts = [
+          new THREE.Vector2(0.0, 0.0),
+          new THREE.Vector2(0.09, -0.05),
+          new THREE.Vector2(0.18, -0.28),
+          new THREE.Vector2(0.28, -0.45),
+          new THREE.Vector2(0.32, -0.5),
+          new THREE.Vector2(0.26, -0.5)
+        ];
+        const bellBody = new THREE.Mesh(new THREE.LatheGeometry(bellPts, 20), pureRingGoldMat);
+        bellBody.position.y = -0.75;
+        bellPivot.add(bellBody);
+
+        toranamGroup.add(bellPivot);
+        hangingBells.push(bellPivot);
+      }
+      createTempleBell(-2.65, 7.35);
+      createTempleBell(2.65, 7.35);
+
+      // Toranam Warm Point Light
+      const toranamLight = new THREE.PointLight(0xffb833, 4.5, 18, 1.6);
+      toranamLight.position.set(0, 4.2, 2.2);
+      toranamGroup.add(toranamLight);
+
+      // Swaying 3D Marigold & Jasmine Garlands (InstancedMesh along catenary curves)
+      const garlandGroup = new THREE.Group();
+      toranamGroup.add(garlandGroup);
+
+      const flowerGeo = new THREE.IcosahedronGeometry(0.115, 1);
+      const flowerMat = new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        roughness: 0.55,
+        metalness: 0.05
+      });
+
+      const garlandCurves = [
+        new THREE.CatmullRomCurve3([
+          new THREE.Vector3(-3.3, 5.3, 0.35),
+          new THREE.Vector3(-1.6, 4.35, 0.42),
+          new THREE.Vector3(0, 4.05, 0.45),
+          new THREE.Vector3(1.6, 4.35, 0.42),
+          new THREE.Vector3(3.3, 5.3, 0.35)
+        ]),
+        new THREE.CatmullRomCurve3([
+          new THREE.Vector3(-3.1, 6.2, 0.35),
+          new THREE.Vector3(-1.5, 5.45, 0.4),
+          new THREE.Vector3(0, 5.15, 0.42),
+          new THREE.Vector3(1.5, 5.45, 0.4),
+          new THREE.Vector3(3.1, 6.2, 0.35)
+        ]),
+        new THREE.CatmullRomCurve3([
+          new THREE.Vector3(-3.35, 5.2, 0.38),
+          new THREE.Vector3(-3.2, 3.6, 0.42),
+          new THREE.Vector3(-3.35, 2.0, 0.38)
+        ]),
+        new THREE.CatmullRomCurve3([
+          new THREE.Vector3(3.35, 5.2, 0.38),
+          new THREE.Vector3(3.2, 3.6, 0.42),
+          new THREE.Vector3(3.35, 2.0, 0.38)
+        ])
+      ];
+
+      const flowerSamples = [];
+      garlandCurves.forEach((curve, cIdx) => {
+        const count = cIdx < 2 ? 64 : 26;
+        for (let i = 0; i < count; i++) {
+          const t = i / (count - 1);
+          const pos = curve.getPoint(t);
+          flowerSamples.push({ basePos: pos, t, cIdx, phase: i * 0.35 });
+        }
+      });
+
+      const garlandMesh = new THREE.InstancedMesh(flowerGeo, flowerMat, flowerSamples.length);
+      garlandMesh.frustumCulled = false;
+      const _dummy = new THREE.Object3D();
+      const _col = new THREE.Color();
+      flowerSamples.forEach((s, idx) => {
+        // Alternate Marigold Saffron (#FF7B00), Temple Gold (#FFD700), Jasmine Ivory (#FFFDF7)
+        const mod = idx % 7;
+        if (mod === 3) {
+          _col.setHex(0xfffdf7); // Jasmine cluster
+        } else if (mod % 2 === 0) {
+          _col.setHex(0xff7b00); // Deep Marigold
+        } else {
+          _col.setHex(0xffc300); // Bright Yellow Marigold
+        }
+        garlandMesh.setColorAt(idx, _col);
+      });
+      garlandMesh.instanceColor.needsUpdate = true;
+      garlandGroup.add(garlandMesh);
+
+      // Rotating Sacred Golden Mandala Halo (Custom GLSL Shimmer Shader)
+      const mandalaShaderMat = new THREE.ShaderMaterial({
+        uniforms: {
+          uTime: { value: 0 },
+          uTex: { value: mandalaTexture },
+          uColorGold: { value: new THREE.Color(0xffd700) },
+          uColorSaffron: { value: new THREE.Color(0xff7b00) }
+        },
+        vertexShader: `
+          varying vec2 vUv;
+          void main() {
+            vUv = uv;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }
+        `,
+        fragmentShader: `
+          uniform float uTime;
+          uniform sampler2D uTex;
+          uniform vec3 uColorGold;
+          uniform vec3 uColorSaffron;
+          varying vec2 vUv;
+          void main() {
+            vec4 tex = texture2D(uTex, vUv);
+            float dist = distance(vUv, vec2(0.5));
+            float shimmer = 0.78 + 0.28 * sin(dist * 26.0 - uTime * 2.2);
+            vec3 col = mix(uColorSaffron, uColorGold, smoothstep(0.0, 0.5, dist)) * tex.rgb * shimmer;
+            float alpha = tex.a * (1.0 - smoothstep(0.45, 0.5, dist)) * 0.92;
+            gl_FragColor = vec4(col, alpha);
+          }
+        `,
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        side: THREE.DoubleSide
+      });
+
+      const mandalaPlane = new THREE.Mesh(new THREE.PlaneGeometry(11.5, 11.5), mandalaShaderMat);
+      mandalaPlane.position.set(0, 1.4, -5.8);
+      scene.add(mandalaPlane);
+
+      const mandalaOuterRing = new THREE.Mesh(
+        new THREE.TorusGeometry(4.4, 0.04, 12, 72),
+        pureRingGoldMat
+      );
+      mandalaOuterRing.position.set(0, 1.4, -5.6);
+      scene.add(mandalaOuterRing);
+
+      // -----------------------------------------------------------------------
+      // FLOATING GOLDEN BOKEH EMBERS (Custom GLSL Particle Shader across all depths)
+      // -----------------------------------------------------------------------
+      const emberCount = 440;
+      const emberPos = new Float32Array(emberCount * 3);
+      const emberScale = new Float32Array(emberCount);
+      const emberPhase = new Float32Array(emberCount);
+      for (let i = 0; i < emberCount; i++) {
+        emberPos[i * 3] = (Math.random() - 0.5) * 24;
+        emberPos[i * 3 + 1] = (Math.random() - 0.35) * 14;
+        emberPos[i * 3 + 2] = 14 - Math.random() * 68;
+        emberScale[i] = 0.6 + Math.random() * 1.9;
+        emberPhase[i] = Math.random() * Math.PI * 2;
+      }
+      const emberGeo = new THREE.BufferGeometry();
+      emberGeo.setAttribute('position', new THREE.BufferAttribute(emberPos, 3));
+      emberGeo.setAttribute('aScale', new THREE.BufferAttribute(emberScale, 1));
+      emberGeo.setAttribute('aPhase', new THREE.BufferAttribute(emberPhase, 1));
+
+      const emberShaderMat = new THREE.ShaderMaterial({
+        uniforms: {
+          uTime: { value: 0 },
+          uPixelRatio: { value: renderer.getPixelRatio() }
+        },
+        vertexShader: `
+          attribute float aScale;
+          attribute float aPhase;
+          uniform float uTime;
+          uniform float uPixelRatio;
+          varying float vAlpha;
+          varying float vWarmth;
+          void main() {
+            vec3 pos = position;
+            pos.y += sin(uTime * 0.55 + aPhase) * 0.45;
+            pos.x += cos(uTime * 0.35 + aPhase * 1.3) * 0.25;
+            vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+            gl_Position = projectionMatrix * mvPosition;
+            gl_PointSize = (28.0 * aScale * uPixelRatio) / max(1.0, -mvPosition.z);
+            vAlpha = 0.45 + 0.55 * sin(uTime * 1.8 + aPhase);
+            vWarmth = fract(aPhase * 0.618);
+          }
+        `,
+        fragmentShader: `
+          varying float vAlpha;
+          varying float vWarmth;
+          void main() {
+            float d = distance(gl_PointCoord, vec2(0.5));
+            if (d > 0.5) discard;
+            float glow = pow(1.0 - d * 2.0, 2.2);
+            vec3 gold = vec3(1.0, 0.84, 0.15);
+            vec3 saffron = vec3(1.0, 0.48, 0.05);
+            vec3 col = mix(gold, saffron, vWarmth);
+            gl_FragColor = vec4(col, glow * vAlpha * 0.88);
+          }
+        `,
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending
+      });
+      const emberPoints = new THREE.Points(emberGeo, emberShaderMat);
+      scene.add(emberPoints);
+
+      // -----------------------------------------------------------------------
+      // SCENE 2: TWIN BRASS OIL LAMPS (DEEPAMS) & INTERLOCKING WEDDING RINGS (z = -18)
+      // -----------------------------------------------------------------------
+      const flameMaterials = [];
+      const flameLights = [];
+
+      function createFlameShaderMaterial(seedOffset) {
+        const mat = new THREE.ShaderMaterial({
+          uniforms: {
+            uTime: { value: 0 },
+            uSeed: { value: seedOffset }
+          },
+          vertexShader: `
+            uniform float uTime;
+            uniform float uSeed;
+            varying vec2 vUv;
+            void main() {
+              vUv = uv;
+              vec3 pos = position;
+              float sway = sin(uTime * 6.5 + pos.y * 4.0 + uSeed) * 0.04 * uv.y;
+              float swayZ = cos(uTime * 5.2 + pos.y * 3.5 + uSeed) * 0.03 * uv.y;
+              pos.x += sway;
+              pos.z += swayZ;
+              gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
+            }
+          `,
+          fragmentShader: `
+            uniform float uTime;
+            uniform float uSeed;
+            varying vec2 vUv;
+            void main() {
+              float flicker = 0.85 + 0.15 * sin(uTime * 11.0 + uSeed);
+              vec3 whiteCore = vec3(1.0, 0.98, 0.85);
+              vec3 goldMid = vec3(1.0, 0.78, 0.1);
+              vec3 saffronTip = vec3(1.0, 0.35, 0.02);
+              vec3 col = mix(goldMid, saffronTip, smoothstep(0.25, 0.95, vUv.y));
+              col = mix(whiteCore, col, smoothstep(0.05, 0.55, vUv.y));
+              float alpha = (1.0 - smoothstep(0.65, 1.0, vUv.y)) * flicker;
+              gl_FragColor = vec4(col * 1.35, alpha);
+            }
+          `,
+          transparent: true,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+          side: THREE.DoubleSide
+        });
+        flameMaterials.push(mat);
+        return mat;
+      }
+
+      function createBrassDeepam(xPos, zPos, seed) {
+        const deepam = new THREE.Group();
+        deepam.position.set(xPos, -2.5, zPos);
+
+        // Lathe-turned traditional South Indian Kuthuvilakku profile
+        const lampPts = [
+          new THREE.Vector2(0.0, 0.0),
+          new THREE.Vector2(0.88, 0.0),
+          new THREE.Vector2(0.82, 0.14),
+          new THREE.Vector2(0.55, 0.25),
+          new THREE.Vector2(0.22, 0.55),
+          new THREE.Vector2(0.16, 1.4),
+          new THREE.Vector2(0.28, 1.65),
+          new THREE.Vector2(0.15, 1.9),
+          new THREE.Vector2(0.18, 2.55),
+          new THREE.Vector2(0.75, 2.75), // Panchamukha oil bowl
+          new THREE.Vector2(0.82, 2.95),
+          new THREE.Vector2(0.62, 2.98),
+          new THREE.Vector2(0.2, 2.86),
+          new THREE.Vector2(0.14, 3.25),
+          new THREE.Vector2(0.24, 3.45),
+          new THREE.Vector2(0.03, 3.85) // Kalash finial spire
+        ];
+        const lampBody = new THREE.Mesh(new THREE.LatheGeometry(lampPts, 32), antiqueBrassMat);
+        deepam.add(lampBody);
+
+        // Glowing warm oil pool disc inside bowl
+        const oilPool = new THREE.Mesh(
+          new THREE.CircleGeometry(0.66, 24),
+          new THREE.MeshStandardMaterial({ color: 0x3b1a02, roughness: 0.1, metalness: 0.2 })
+        );
+        oilPool.rotation.x = -Math.PI / 2;
+        oilPool.position.y = 2.92;
+        deepam.add(oilPool);
+
+        // 5 Flickering Shader Flames around the bowl
+        const flameGeo = new THREE.ConeGeometry(0.11, 0.42, 12, 6, true);
+        flameGeo.translate(0, 0.21, 0);
+
+        for (let i = 0; i < 5; i++) {
+          const ang = (i * Math.PI * 2) / 5;
+          const fx = Math.cos(ang) * 0.68;
+          const fz = Math.sin(ang) * 0.68;
+
+          const flameMesh = new THREE.Mesh(flameGeo, createFlameShaderMaterial(seed + i * 1.7));
+          flameMesh.position.set(fx, 2.95, fz);
+          deepam.add(flameMesh);
+        }
+
+        const pLight = new THREE.PointLight(0xff8c1a, 3.8, 12, 1.8);
+        pLight.position.set(0, 3.35, 0);
+        deepam.add(pLight);
+        flameLights.push({ light: pLight, base: 3.8, seed });
+
+        scene.add(deepam);
+        return deepam;
+      }
+
+      createBrassDeepam(-3.8, -18.2, 1.0);
+      createBrassDeepam(3.8, -18.2, 4.2);
+
+      // Interlocking 3D Golden Wedding Rings (Centerpiece of Scene 2)
+      const ringsGroup = new THREE.Group();
+      ringsGroup.position.set(0, 0.35, -18.5);
+      scene.add(ringsGroup);
+
+      function createWeddingBand(gemColorHex) {
+        const bandGroup = new THREE.Group();
+
+        const mainBand = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.11, 24, 72), pureRingGoldMat);
+        bandGroup.add(mainBand);
+
+        // Raised milgrain outer accent rings
+        const edge1 = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.024, 10, 64), templeGoldMat);
+        edge1.position.z = 0.09;
+        bandGroup.add(edge1);
+
+        const edge2 = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.024, 10, 64), templeGoldMat);
+        edge2.position.z = -0.09;
+        bandGroup.add(edge2);
+
+        // Faceted Gemstone Inset (Ruby or Emerald)
+        const gem = new THREE.Mesh(
+          new THREE.OctahedronGeometry(0.14, 0),
+          new THREE.MeshPhysicalMaterial({
+            color: gemColorHex,
+            metalness: 0.05,
+            roughness: 0.05,
+            clearcoat: 1.0,
+            ior: 1.77
+          })
+        );
+        gem.position.set(0, 1.06, 0);
+        gem.scale.set(1, 0.75, 1);
+        bandGroup.add(gem);
+
+        return bandGroup;
+      }
+
+      const ringBride = createWeddingBand(0x9b114d); // Ruby Magenta
+      ringBride.position.x = -0.45;
+      ringBride.rotation.set(0.35, 0.45, 0.4);
+      ringsGroup.add(ringBride);
+
+      const ringGroom = createWeddingBand(0x0d6e5b); // Emerald Peacock
+      ringGroom.position.x = 0.45;
+      ringGroom.rotation.set(-0.35, -0.45, -0.4);
+      ringsGroup.add(ringGroom);
+
+      const ringsSpot = new THREE.PointLight(0xffe082, 3.2, 10, 1.5);
+      ringsSpot.position.set(0, 2.2, -16.5);
+      scene.add(ringsSpot);
+
+      // -----------------------------------------------------------------------
+      // SCENE 3: FLOATING 3D LOTUS PETALS & WARM GOLDEN LIGHT BEAMS (z = -29)
+      // -----------------------------------------------------------------------
+      // Custom cupped lotus petal geometry
+      const petalGeo = new THREE.PlaneGeometry(0.32, 0.62, 6, 8);
+      const pPos = petalGeo.attributes.position;
+      for (let i = 0; i < pPos.count; i++) {
+        const px = pPos.getX(i);
+        const py = pPos.getY(i);
+        // Taper top and bottom to form pointed lotus petal
+        const normY = (py + 0.31) / 0.62;
+        const widthProfile = Math.sin(normY * Math.PI);
+        pPos.setX(i, px * (0.25 + 0.9 * widthProfile));
+        // Cup inward along Z
+        const cupZ = -Math.pow(px * 2.2, 2) * 0.25 + Math.sin(normY * Math.PI) * 0.08;
+        pPos.setZ(i, cupZ);
+      }
+      petalGeo.computeVertexNormals();
+
+      const petalMat = new THREE.MeshPhysicalMaterial({
+        color: 0xffffff,
+        roughness: 0.42,
+        metalness: 0.04,
+        sheen: 0.9,
+        sheenColor: new THREE.Color(0xffd700),
+        side: THREE.DoubleSide
+      });
+
+      const petalCount = 110;
+      const petalInstanced = new THREE.InstancedMesh(petalGeo, petalMat, petalCount);
+      petalInstanced.frustumCulled = false;
+      const petalData = [];
+      for (let i = 0; i < petalCount; i++) {
+        petalData.push({
+          x: (Math.random() - 0.5) * 18,
+          y: (Math.random() - 0.5) * 10,
+          z: -22 - Math.random() * 18,
+          speedY: 0.18 + Math.random() * 0.25,
+          rotSpeed: 0.4 + Math.random() * 0.9,
+          phase: Math.random() * Math.PI * 2,
+          scale: 0.75 + Math.random() * 0.7
+        });
+        const r = i % 3;
+        if (r === 0) _col.setHex(0x9b114d); // Royal Magenta Silk
+        else if (r === 1) _col.setHex(0xf48fb1); // Soft Lotus Pink
+        else _col.setHex(0xffd180); // Warm Golden Ivory
+        petalInstanced.setColorAt(i, _col);
+      }
+      petalInstanced.instanceColor.needsUpdate = true;
+      scene.add(petalInstanced);
+
+      // Volumetric-Style Warm Golden Light Beams (Custom GLSL God-Ray Shader)
+      const beamShaderMat = new THREE.ShaderMaterial({
+        uniforms: {
+          uTime: { value: 0 },
+          uColor: { value: new THREE.Color(0xffd269) }
+        },
+        vertexShader: `
+          varying vec2 vUv;
+          varying vec3 vNormal;
+          varying vec3 vViewPos;
+          void main() {
+            vUv = uv;
+            vNormal = normalize(normalMatrix * normal);
+            vec4 mv = modelViewMatrix * vec4(position, 1.0);
+            vViewPos = -mv.xyz;
+            gl_Position = projectionMatrix * mv;
+          }
+        `,
+        fragmentShader: `
+          uniform float uTime;
+          uniform vec3 uColor;
+          varying vec2 vUv;
+          varying vec3 vNormal;
+          varying vec3 vViewPos;
+          void main() {
+            vec3 viewDir = normalize(vViewPos);
+            float fresnel = pow(abs(dot(viewDir, vNormal)), 1.6);
+            float verticalFade = smoothstep(0.0, 0.35, vUv.y) * (1.0 - smoothstep(0.55, 1.0, vUv.y));
+            float shimmer = 0.8 + 0.2 * sin(uTime * 0.9 + vUv.x * 12.0);
+            float alpha = fresnel * verticalFade * shimmer * 0.16;
+            gl_FragColor = vec4(uColor, alpha);
+          }
+        `,
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        side: THREE.DoubleSide
+      });
+
+      const beamPositions = [
+        { x: -4.2, z: -27, rz: -0.22 },
+        { x: 0, z: -29.5, rz: 0.05 },
+        { x: 4.2, z: -27.5, rz: 0.22 },
+        { x: -2.4, z: -33, rz: -0.14 },
+        { x: 2.5, z: -33.5, rz: 0.16 }
+      ];
+      beamPositions.forEach((b) => {
+        const cone = new THREE.Mesh(new THREE.ConeGeometry(2.6, 14, 24, 1, true), beamShaderMat);
+        cone.position.set(b.x, 3.2, b.z);
+        cone.rotation.z = b.rz;
+        scene.add(cone);
+      });
+
+      // -----------------------------------------------------------------------
+      // SCENE 4: GRAND FINALE — SHIMMERING GOLD CONFETTI & FIREWORKS (z = -44)
+      // -----------------------------------------------------------------------
+      const confettiCount = 220;
+      const confettiGeo = new THREE.PlaneGeometry(0.14, 0.34);
+      const confettiMat = new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        metalness: 0.9,
+        roughness: 0.18,
+        side: THREE.DoubleSide
+      });
+      const confettiMesh = new THREE.InstancedMesh(confettiGeo, confettiMat, confettiCount);
+      confettiMesh.frustumCulled = false;
+      const confettiData = [];
+      for (let i = 0; i < confettiCount; i++) {
+        confettiData.push({
+          x: (Math.random() - 0.5) * 20,
+          y: (Math.random() - 0.5) * 14,
+          z: -38 - Math.random() * 14,
+          fallSpeed: 0.65 + Math.random() * 0.9,
+          spinX: (Math.random() - 0.5) * 3.5,
+          spinY: (Math.random() - 0.5) * 3.5,
+          phase: Math.random() * Math.PI * 2
+        });
+        const m = i % 4;
+        if (m === 0 || m === 1) _col.setHex(0xffd700);
+        else if (m === 2) _col.setHex(0x9b114d);
+        else _col.setHex(0xff7b00);
+        confettiMesh.setColorAt(i, _col);
+      }
+      confettiMesh.instanceColor.needsUpdate = true;
+      scene.add(confettiMesh);
+
+      // Soft Fireworks Particle System (5 Radial Shells in GLSL)
+      const fwShells = 5;
+      const fwPerShell = 90;
+      const fwTotal = fwShells * fwPerShell;
+      const fwDirs = new Float32Array(fwTotal * 3);
+      const fwCenters = new Float32Array(fwTotal * 3);
+      const fwOffsets = new Float32Array(fwTotal);
+      const fwColors = new Float32Array(fwTotal * 3);
+
+      const shellCenters = [
+        [-4.8, 3.2, -49],
+        [4.5, 3.6, -50],
+        [0.0, 4.4, -52],
+        [-3.2, 1.4, -47],
+        [3.6, 1.8, -48]
+      ];
+      const shellPalette = [
+        new THREE.Color(0xffd700),
+        new THREE.Color(0xff7b00),
+        new THREE.Color(0xffd700),
+        new THREE.Color(0x9b114d),
+        new THREE.Color(0xfffdf7)
+      ];
+
+      for (let s = 0; s < fwShells; s++) {
+        const sc = shellCenters[s];
+        const col = shellPalette[s];
+        for (let p = 0; p < fwPerShell; p++) {
+          const idx = s * fwPerShell + p;
+          const theta = Math.random() * Math.PI * 2;
+          const phi = Math.acos(2 * Math.random() - 1);
+          const speed = 0.65 + Math.random() * 0.55;
+          fwDirs[idx * 3] = Math.sin(phi) * Math.cos(theta) * speed;
+          fwDirs[idx * 3 + 1] = Math.sin(phi) * Math.sin(theta) * speed;
+          fwDirs[idx * 3 + 2] = Math.cos(phi) * speed;
+
+          fwCenters[idx * 3] = sc[0];
+          fwCenters[idx * 3 + 1] = sc[1];
+          fwCenters[idx * 3 + 2] = sc[2];
+          fwOffsets[idx] = s * 1.15;
+
+          fwColors[idx * 3] = col.r;
+          fwColors[idx * 3 + 1] = col.g;
+          fwColors[idx * 3 + 2] = col.b;
+        }
+      }
+
+      const fwGeo = new THREE.BufferGeometry();
+      fwGeo.setAttribute('position', new THREE.BufferAttribute(fwCenters, 3));
+      fwGeo.setAttribute('aDir', new THREE.BufferAttribute(fwDirs, 3));
+      fwGeo.setAttribute('aOffset', new THREE.BufferAttribute(fwOffsets, 1));
+      fwGeo.setAttribute('aColor', new THREE.BufferAttribute(fwColors, 3));
+
+      const fwMat = new THREE.ShaderMaterial({
+        uniforms: {
+          uTime: { value: 0 },
+          uPixelRatio: { value: renderer.getPixelRatio() }
+        },
+        vertexShader: `
+          attribute vec3 aDir;
+          attribute float aOffset;
+          attribute vec3 aColor;
+          uniform float uTime;
+          uniform float uPixelRatio;
+          varying float vAlpha;
+          varying vec3 vColor;
+          void main() {
+            float cycle = mod(uTime * 0.55 + aOffset, 4.2);
+            float t = clamp(cycle / 2.6, 0.0, 1.0);
+            float ease = 1.0 - pow(1.0 - t, 3.0);
+            vec3 pos = position + aDir * ease * 3.4;
+            pos.y -= t * t * 0.85; // Gentle gravity arc
+            vec4 mv = modelViewMatrix * vec4(pos, 1.0);
+            gl_Position = projectionMatrix * mv;
+            gl_PointSize = (36.0 * (1.0 - t * 0.5) * uPixelRatio) / max(1.0, -mv.z);
+            vAlpha = smoothstep(0.0, 0.12, t) * (1.0 - smoothstep(0.45, 1.0, t));
+            vColor = aColor;
+          }
+        `,
+        fragmentShader: `
+          varying float vAlpha;
+          varying vec3 vColor;
+          void main() {
+            float d = distance(gl_PointCoord, vec2(0.5));
+            if (d > 0.5) discard;
+            float glow = pow(1.0 - d * 2.0, 2.0);
+            gl_FragColor = vec4(vColor, glow * vAlpha * 0.9);
+          }
+        `,
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending
+      });
+      const fwPoints = new THREE.Points(fwGeo, fwMat);
+      scene.add(fwPoints);
+
+      // -----------------------------------------------------------------------
+      // GSAP SCROLLTRIGGER CAMERA CHOREOGRAPHY (scrub: 1.2)
+      // -----------------------------------------------------------------------
+      const scrollState = { progress: 0 };
+      const progressBar = document.getElementById('scroll-progress-bar');
+
+      if (window.gsap && window.ScrollTrigger) {
+        gsap.registerPlugin(ScrollTrigger);
+        ScrollTrigger.config({ ignoreMobileResize: true });
+
+        gsap.to(scrollState, {
+          progress: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#invitation-content',
+            start: 'top top',
+            end: 'bottom bottom',
+            scrub: 1.2,
+            onUpdate: (self) => {
+              progressBar.style.width = `${(self.progress * 100).toFixed(2)}%`;
+            }
+          }
+        });
+
+        // Subtle card entrance reveals
+        if (!prefersReducedMotion) {
+          gsap.utils.toArray('.royal-card').forEach((card) => {
+            gsap.fromTo(
+              card,
+              { y: 28, opacity: 0.2 },
+              {
+                y: 0,
+                opacity: 1,
+                duration: 0.75,
+                ease: 'power3.out',
+                scrollTrigger: {
+                  trigger: card,
+                  start: 'top 88%',
+                  toggleActions: 'play none none reverse'
+                }
+              }
+            );
+          });
+        }
+
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(() => ScrollTrigger.refresh());
+        }
+      }
+
+      // Mouse (desktop) & Gyroscope (mobile) Parallax Targets
+      const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
+      window.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        pointer.tx = (e.clientX / window.innerWidth - 0.5) * 2;
+        pointer.ty = (e.clientY / window.innerHeight - 0.5) * 2;
+      }, { passive: true });
+
+      window.addEventListener('deviceorientation', (e) => {
+        if (e.gamma != null && e.beta != null) {
+          pointer.tx = THREE.MathUtils.clamp(e.gamma / 40, -0.75, 0.75);
+          pointer.ty = THREE.MathUtils.clamp((e.beta - 45) / 40, -0.75, 0.75);
+        }
+      }, { passive: true });
+
+      // Pre-allocated camera curve & scratch vectors (zero GC in render loop)
+      const camPosSpline = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0, 0.75, 11.8),   // Hero entrance before Toranam
+        new THREE.Vector3(0, 0.55, 2.2),    // Gliding through Toranam archway
+        new THREE.Vector3(0, 0.55, -11.6),  // Approaching Deepams & Wedding Rings
+        new THREE.Vector3(0, 0.45, -23.5),  // Passing through lotus petals & light beams
+        new THREE.Vector3(0, 0.85, -36.5)   // Finale fireworks vista
+      ]);
+
+      const _camTargetPos = new THREE.Vector3();
+      const _lookAtTarget = new THREE.Vector3();
+
+      // WebGL context loss safety
+      canvas.addEventListener('webglcontextlost', (e) => {
+        e.preventDefault();
+      });
+
+      // Portrait-adaptive FOV & Resize handler
+      function updateResponsiveCamera() {
+        const w = window.innerWidth;
+        const h = Math.max(1, window.innerHeight);
+        const aspect = w / h;
+        camera.aspect = aspect;
+        camera.fov = aspect < 1 ? THREE.MathUtils.clamp(54 / Math.pow(aspect, 0.42), 54, 78) : 54;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+        const pr = isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2);
+        renderer.setPixelRatio(pr);
+        emberShaderMat.uniforms.uPixelRatio.value = pr;
+        fwMat.uniforms.uPixelRatio.value = pr;
+      }
+
+      updateResponsiveCamera();
+      window.addEventListener('resize', updateResponsiveCamera);
+
+      // Pre-warm shaders once on GPU
+      if (!isSoftwareGl) {
+        renderer.compile(scene, camera);
+      }
+
+      // -----------------------------------------------------------------------
+      // ANIMATION LOOP (Software-WebGL afterDraw Pacing + 60fps GPU rAF)
+      // -----------------------------------------------------------------------
+      const clock = new THREE.Clock();
+      let frameId = 0;
+
+      function afterDraw(cb) {
+        const gl = renderer.getContext();
+        const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+        gl.flush();
+        const poll = () => {
+          const status = sync && gl.getSyncParameter(sync, gl.SYNC_STATUS);
+          if (status === gl.UNSIGNALED) {
+            frameId = window.setTimeout(poll, 5);
+          } else {
+            if (sync) gl.deleteSync(sync);
+            frameId = window.setTimeout(cb, 80);
+          }
+        };
+        frameId = window.setTimeout(poll, 5);
+      }
+
+      function tick() {
+        const delta = Math.min(clock.getDelta(), 0.08);
+        const elapsed = clock.getElapsedTime();
+
+        // Smooth pointer parallax damping
+        pointer.x = THREE.MathUtils.damp(pointer.x, pointer.tx, 4.5, delta);
+        pointer.y = THREE.MathUtils.damp(pointer.y, pointer.ty, 4.5, delta);
+
+        // Camera travel along scroll spline
+        const p = THREE.MathUtils.clamp(scrollState.progress, 0, 1);
+        camPosSpline.getPointAt(p, _camTargetPos);
+        _camTargetPos.x += pointer.x * 0.65;
+        _camTargetPos.y += -pointer.y * 0.35;
+
+        camera.position.x = THREE.MathUtils.damp(camera.position.x, _camTargetPos.x, 5.5, delta);
+        camera.position.y = THREE.MathUtils.damp(camera.position.y, _camTargetPos.y, 5.5, delta);
+        camera.position.z = THREE.MathUtils.damp(camera.position.z, _camTargetPos.z, 5.5, delta);
+
+        _lookAtTarget.set(pointer.x * 0.28, 0.35 - pointer.y * 0.18, camera.position.z - 8.5);
+        camera.lookAt(_lookAtTarget);
+
+        if (!prefersReducedMotion) {
+          // Mandala rotation & shader time
+          mandalaShaderMat.uniforms.uTime.value = elapsed;
+          mandalaPlane.rotation.z = elapsed * 0.08;
+          mandalaOuterRing.rotation.z = -elapsed * 0.12;
+
+          // Hanging bells & swaying garlands
+          hangingBells.forEach((b, idx) => {
+            b.rotation.z = Math.sin(elapsed * 1.4 + idx * 1.2) * 0.06;
+          });
+
+          for (let i = 0; i < flowerSamples.length; i++) {
+            const s = flowerSamples[i];
+            const swayFactor = Math.sin(s.t * Math.PI);
+            const swayX = Math.sin(elapsed * 1.6 + s.phase) * 0.06 * swayFactor;
+            const swayZ = Math.cos(elapsed * 1.3 + s.phase) * 0.08 * swayFactor;
+            _dummy.position.set(s.basePos.x + swayX, s.basePos.y, s.basePos.z + swayZ);
+            _dummy.rotation.set(elapsed * 0.3, s.phase, 0);
+            _dummy.scale.setScalar(s.cIdx < 2 ? 1.0 : 0.85);
+            _dummy.updateMatrix();
+            garlandMesh.setMatrixAt(i, _dummy.matrix);
+          }
+          garlandMesh.instanceMatrix.needsUpdate = true;
+
+          // Deepam flames & flickering warm lights
+          flameMaterials.forEach((fm) => {
+            fm.uniforms.uTime.value = elapsed;
+          });
+          flameLights.forEach((fl) => {
+            fl.light.intensity = fl.base + Math.sin(elapsed * 9.0 + fl.seed) * 0.45 + Math.cos(elapsed * 14.0) * 0.25;
+          });
+
+          // Interlocking Wedding Rings graceful orbit
+          ringsGroup.rotation.y = elapsed * 0.45;
+          ringsGroup.position.y = 0.35 + Math.sin(elapsed * 1.4) * 0.12;
+
+          // Lotus petals drifting & tumbling
+          for (let i = 0; i < petalCount; i++) {
+            const d = petalData[i];
+            const yLoop = ((d.y + elapsed * d.speedY + 5) % 10) - 5;
+            const xSway = d.x + Math.sin(elapsed * 0.7 + d.phase) * 0.55;
+            _dummy.position.set(xSway, yLoop, d.z);
+            _dummy.rotation.set(elapsed * d.rotSpeed + d.phase, elapsed * 0.6 + d.phase, Math.sin(elapsed + d.phase) * 0.4);
+            _dummy.scale.setScalar(d.scale);
+            _dummy.updateMatrix();
+            petalInstanced.setMatrixAt(i, _dummy.matrix);
+          }
+          petalInstanced.instanceMatrix.needsUpdate = true;
+
+          // Confetti shower tumbling in Scene 4
+          for (let i = 0; i < confettiCount; i++) {
+            const c = confettiData[i];
+            const yDrop = 7 - ((7 - c.y + elapsed * c.fallSpeed) % 14);
+            const xDrift = c.x + Math.sin(elapsed * 1.2 + c.phase) * 0.45;
+            _dummy.position.set(xDrift, yDrop, c.z);
+            _dummy.rotation.set(elapsed * c.spinX + c.phase, elapsed * c.spinY, c.phase);
+            _dummy.scale.setScalar(1.0);
+            _dummy.updateMatrix();
+            confettiMesh.setMatrixAt(i, _dummy.matrix);
+          }
+          confettiMesh.instanceMatrix.needsUpdate = true;
+
+          // Embers, light beams & fireworks shader time
+          emberShaderMat.uniforms.uTime.value = elapsed;
+          beamShaderMat.uniforms.uTime.value = elapsed;
+          fwMat.uniforms.uTime.value = elapsed;
+        }
+
+        renderer.render(scene, camera);
+
+        if (isSoftwareGl) {
+          afterDraw(tick);
+        } else {
+          frameId = window.requestAnimationFrame(tick);
+        }
+      }
+
+      tick();
+    }
+  </script>
+</body>
+</html>

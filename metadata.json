@@ -1,0 +1,6 @@
+{
+  "name": "Sravani & Rahul — Telugu Wedding Invitation",
+  "description": "An interactive 3D scroll-driven South Indian (Telugu) wedding invitation for Chi. La. Sou. Sravani & Chi. Rahul with instant English / Telugu language switching.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
